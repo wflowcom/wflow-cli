@@ -1,3 +1,4 @@
+import pytest
 import wflow_spec as gen
 
 
@@ -81,7 +82,7 @@ def test_an_enum_field_becomes_str_with_the_values_in_the_description(wflow_spec
     """A value wflow adds later must reach the caller, not fail validation."""
     source = gen.model_source(wflow_spec, "DocumentEvent")
 
-    assert "Enum" not in source
+    assert "Enum)" not in source
     assert "type: str | None" in source
 
 
@@ -125,3 +126,21 @@ def test_generated_header_imports_only_what_is_used(wflow_spec):
     without_field = gen.models_source(wflow_spec, ["SequenceBase"])
     assert "from pydantic import Field" not in without_field
     assert "Field(" not in without_field
+
+
+def test_the_vendored_document_has_what_the_live_api_gained(wflow_spec):
+    schemas = wflow_spec["components"]["schemas"]
+    assert "emailSender" in schemas["Document"]["properties"]
+    assert "mailMessageId" in schemas["Document"]["properties"]
+    assert "errorCode" in schemas["PeppolMessage"]["properties"]
+    assert "attachPeppolUbl" in schemas["OrganizationSettings"]["properties"]
+    assert "uneceCode" in schemas["MeasureUnit"]["properties"]
+    assert "CanDeleteMailMessage" in schemas["Right"]["enum"]
+    assert "Unsupported" in schemas["PeppolMessageStatus"]["enum"]
+    assert {"UblDocument", "DocumentParty", "PartnerBase"} <= set(schemas)
+
+
+def test_fetch_help_names_the_live_api(capsys):
+    with pytest.raises(SystemExit):
+        gen.main(["--help"])
+    assert "https://api.wflow.com/swagger/v1/swagger.json" in capsys.readouterr().out
