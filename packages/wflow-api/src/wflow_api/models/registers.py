@@ -21,6 +21,13 @@ class Register(WflowModel):
     isValid: bool | None = None
 
 
+class MeasureUnit(Register):
+    uneceCode: str | None = Field(
+        default=None,
+        description="UN/ECE Recommendation 20 code of the unit, as e-invoices use it. Read-only: it cannot be set through the API",
+    )
+
+
 class RegisterBase(WflowModel):
     """A reference to a register record. The spec declares three fields; wflow sends five."""
 
@@ -29,6 +36,14 @@ class RegisterBase(WflowModel):
     code: str | None = None
     description: str | None = None
     isValid: bool | None = None
+
+
+class AddressType(WflowModel):
+    streetAndNumber: str | None = None
+    addressSupplement: str | None = None
+    postalCode: str | None = None
+    city: str | None = None
+    countryCode: str | None = Field(default=None, description="ISO two-letter country code")
 
 
 class RegisterId(WflowModel):
@@ -40,6 +55,10 @@ class RegisterId(WflowModel):
     vat: str | None = Field(default=None, description="VAT identification number")
     name: str | None = None
     address: str | None = Field(default=None, description="Street, post code, town, country as one string")
+    mainAddress: AddressType | None = Field(
+        default=None,
+        description="The partner's main address in parts. Informational: on a write the partner is found by id or externalId and this is ignored",
+    )
 
 
 # The spec gives this shape two names; RegisterId is the same fields.
@@ -71,14 +90,6 @@ class VATReturnLine(Register):
 class Location(Register):
     address: str | None = None
     contact: str | None = None
-
-
-class AddressType(WflowModel):
-    streetAndNumber: str | None = None
-    addressSupplement: str | None = None
-    postalCode: str | None = None
-    city: str | None = None
-    countryCode: str | None = Field(default=None, description="ISO two-letter country code")
 
 
 class PartnerAccount(WflowModel):

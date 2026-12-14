@@ -11,6 +11,7 @@ from wflow_api.models import (
     BusinessItemUpdateC,
     KindRegister,
     Location,
+    MeasureUnit,
     OrganizationPerson,
     OrgSlug,
     Page,
@@ -229,6 +230,7 @@ async def list_register_business_items(
     - `purchase` / `sales` — which side the item may be used on; both can be true
     - `measureUnit`, `category` — links into the measure unit and category registers
     - `partner` — set when the item is specific to one partner
+    - `partner.mainAddress` — the partner's main address in parts (`streetAndNumber`, `addressSupplement`, `postalCode`, `city`, `countryCode`); null when the partner has no address
     - `updated` — when the record last changed; sent on a read, absent from the spec's write schema
     """
     payload = (
@@ -512,7 +514,7 @@ async def list_register_measure_units(
     query: Query = None,
     pageSize: PageSize = None,
     page: Page = None,
-) -> Paged[Register]:
+) -> Paged[MeasureUnit]:
     """Measure units — the units a quantity on a document line is counted in.
 
     Pieces, hours, kilograms, whatever this workspace trades in. A quantity means nothing
@@ -524,6 +526,7 @@ async def list_register_measure_units(
 
     - `code` — the unit code as used on document lines
     - `description` — what the unit is
+    - `uneceCode` — the unit's UN/ECE Recommendation 20 code, as e-invoices use it; null when the unit has none. It is read-only: remove it before sending a record to `update_register_measure_units` or `patch_register_measure_units`
     """
     payload = (
         await client.request(
@@ -533,7 +536,7 @@ async def list_register_measure_units(
         )
         or {}
     )
-    return Paged[Register].model_validate(payload)
+    return Paged[MeasureUnit].model_validate(payload)
 
 
 @operation
@@ -593,6 +596,7 @@ async def list_register_partner_persons(
     Fields:
 
     - `partner` — the partner from the partners register this person belongs to
+    - `partner.mainAddress` — not filled on this list; read the partner's main address from `list_register_partners`
     - `firstName`, `lastName` — the person's name
     - `street`, `postCode`, `city` — their address
     - `phoneNo`, `mailAddress` — how to reach them
@@ -1014,6 +1018,8 @@ async def update_register_business_items(
     a price or a link you leave out is reset to its default — `isValid` included, and it defaults
     to true, so a payload omitting it revives a record you had retired.
 
+    `partner` is found by its `id` or `externalId`; its other members, `mainAddress` included, are informational and are ignored, so a record read from the list can be sent back as it is.
+
     Fields: on the result —
 
     - `action` — "updated"
@@ -1273,6 +1279,8 @@ async def update_register_measure_units(
     a field you leave out is reset to its default — `isValid` included, and it defaults to true, so
     a payload omitting it revives a record you had retired.
 
+    `uneceCode`, which `list_register_measure_units` returns, cannot be set here, and a record that carries it is refused: remove it first. A unit that already has a code keeps it when it is updated; a unit created here has none.
+
     Fields: on the result —
 
     - `action` — "updated"
@@ -1334,6 +1342,8 @@ async def update_register_partner_persons(
     records by default, so page through to `totalItems` before building the payload. Each submitted
     object replaces the stored record, so a field you leave out is reset to its default — `isValid`
     included, and it defaults to true, so a payload omitting it revives a record you had retired.
+
+    `partner` is found by its `id` or `externalId`; its other members, `mainAddress` included, are informational and are ignored, so a record read from the list can be sent back as it is.
 
     Fields: on the result —
 
@@ -1725,6 +1735,8 @@ async def patch_register_business_items(
     later payload for it, because `isValid` defaults to true and a write that omits it revives the
     record.
 
+    `partner` is found by its `id` or `externalId`; its other members, `mainAddress` included, are informational and are ignored, so a record read from the list can be sent back as it is.
+
     Fields: on the result —
 
     - `action` — "patched"
@@ -1997,6 +2009,8 @@ async def patch_register_measure_units(
     it with `isValid: false` — and carry that field in every later payload for it, because
     `isValid` defaults to true and a write that omits it revives the record.
 
+    `uneceCode`, which `list_register_measure_units` returns, cannot be set here, and a record that carries it is refused: remove it first. A unit that already has a code keeps it when it is updated; a unit created here has none.
+
     Fields: on the result —
 
     - `action` — "patched"
@@ -2060,6 +2074,8 @@ async def patch_register_partner_persons(
     leaves, and wflow ignores an explicit null in any case. To retire a single record, send it with
     `isValid: false` — and carry that field in every later payload for it, because `isValid`
     defaults to true and a write that omits it revives the record.
+
+    `partner` is found by its `id` or `externalId`; its other members, `mainAddress` included, are informational and are ignored, so a record read from the list can be sent back as it is.
 
     Fields: on the result —
 

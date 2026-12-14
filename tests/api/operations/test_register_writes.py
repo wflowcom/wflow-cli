@@ -7,7 +7,7 @@ import pytest
 
 from tests.helpers import body_source, mock_wflow
 from wflow_api.errors import WflowApiError, WflowError
-from wflow_api.models.registers import PartnerFull
+from wflow_api.models.registers import MeasureUnit, PartnerFull, Register
 from wflow_api.operations import registers
 
 PARTNER = {"externalId": "ERP-1", "name": "Noname Ltd.", "ic": "12345678", "supplier": True}
@@ -232,7 +232,8 @@ def test_every_register_write_is_the_same_template(name):
     read = getattr(registers, f"list_register_{name.split('_', 2)[2]}")
     (sent,) = typing.get_args(list_argument(getattr(registers, name)).annotation)
     (returned,) = inspect.signature(read).return_annotation.__pydantic_generic_metadata__["args"]
-    assert sent is returned, f"{name} takes {sent.__name__} but its read returns {returned.__name__}"
+    writable = Register if returned is MeasureUnit else returned
+    assert sent is writable, f"{name} takes {sent.__name__} but its read returns {returned.__name__}"
 
 
 def written_segment(name: str) -> str:
