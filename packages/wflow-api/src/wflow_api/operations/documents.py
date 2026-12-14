@@ -64,6 +64,8 @@ async def list_documents(
       the recycle bin is not released. It is on the result only: `query` and `sort` cannot use it
     - `buyerReference` — the buyer's own routing code, e.g. a department or cost centre
     - `type`, `tags`, `createdBy`, `created`, `updated`
+    - `emailSender` — the From address of the e-mail the document was made from; null when it
+      was not made from an e-mail
     """
     payload = await client.request(
         "GET",
@@ -92,6 +94,9 @@ async def get_document(client: WflowClient, organization: OrgSlug, documentId: s
       document's `buyerReference` when the document is written through the API
     - `printSettings` — how the generated PDF is printed: the texts above and below the
       lines and in the footer, the payment method, the language and the template
+    - `emailSender` — the From address of the e-mail the document was made from; null when it
+      was not made from an e-mail
+    - `mailMessageId` — the id of that e-mail; null when there was none or it has since been deleted
 
     Already on the list summary, not new here: `serie` (also a resolved record, not a
     string), `payment`, `series` (a deprecated code, distinct from `serie`), `source`,

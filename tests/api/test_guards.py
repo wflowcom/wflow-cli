@@ -15,7 +15,7 @@ from wflow_api.guards import (
     write_json,
     write_json_list,
 )
-from wflow_api.models import PartnerFull, StorageFolderUpdate
+from wflow_api.models import BusinessItemUpdateC, PartnerFull, PartnerPersonUpdateC, Register, StorageFolderUpdate
 from wflow_api.models.documents import Property
 
 
@@ -125,3 +125,18 @@ async def test_a_workspace_without_the_caller_is_a_named_failure():
 
     with pytest.raises(WflowError, match="list_organizations"):
         await current_account(client, "acme")
+
+
+@pytest.mark.parametrize("address", [None, {"city": "Praha", "countryCode": "CZ"}])
+def test_a_partner_reference_read_from_wflow_can_be_written_back(address):
+    partner = {"id": "p-1", "name": "Dodavatel s.r.o.", "mainAddress": address}
+    item = BusinessItemUpdateC.model_validate({"code": "A1", "partner": partner})
+    person = PartnerPersonUpdateC.model_validate({"lastName": "Novák", "partner": partner})
+    assert write_body([item])[0]["partner"]["id"] == "p-1"
+    assert write_body([person])[0]["partner"]["id"] == "p-1"
+
+
+def test_a_measure_unit_with_a_unece_code_is_refused_on_a_write():
+    unit = Register.model_validate({"code": "ks", "uneceCode": "C62"})
+    with pytest.raises(WflowError, match=r"\[0\]\.uneceCode"):
+        write_body([unit])

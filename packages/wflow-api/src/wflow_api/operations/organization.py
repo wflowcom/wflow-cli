@@ -52,6 +52,8 @@ async def get_organization_settings(client: WflowClient, organization: OrgSlug) 
     - `printThemeId` — the theme the PDF engine prints the workspace's documents with; null keeps
       them on the legacy print
     - `printColor` — the accent colour of printed documents, as `#RRGGBB`
+    - `attachPeppolUbl` — when on, wflow attaches the bare UBL of a received Peppol message to
+      the document as `peppol-ubl.xml`
     """
     return OrganizationSettings.model_validate(
         await client.request("GET", f"/api/{organization}/organization/settings") or {}
