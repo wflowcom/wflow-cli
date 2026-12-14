@@ -142,6 +142,10 @@ class OrganizationSettings(WflowModel):
     autoLinkPartner: bool | None = None
     autoGenerateMissingPDFForISDOC: bool | None = None
     vatInclusiveBudgets: bool | None = None
+    attachPeppolUbl: bool | None = Field(
+        default=None,
+        description="When on, wflow attaches the bare UBL of a received Peppol message, without its envelope, to the document as peppol-ubl.xml",
+    )
     trialExpiration: WflowTimestamp | None = Field(default=None, description="Gets or sets the trial expiration date.")
     fiscalYearStart: int | None = None
     printThemeId: str | None = Field(

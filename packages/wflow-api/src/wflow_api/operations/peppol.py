@@ -54,11 +54,14 @@ async def list_peppol_messages(
       Delivered or Error; or an Invoice Response code: AP Accepted, RE Rejected,
       UQ Under query, CA Conditionally accepted, PD Paid. On an outgoing message the code
       is the counterparty's answer; on an incoming one it is the answer this workspace
-      sent. AB and IP are not used.
+      sent. AB and IP are not used. Unsupported is a status or response this API cannot
+      map; the document did reach the receiver.
     - `rejectReason`, `requiredAction` — meaningful only on incoming messages, where they
       record the rejection this workspace sent; on an outgoing message read `status` and
       `message` instead
     - `message` — the text of the last status event
+    - `errorCode` — why sending failed, on a message whose `status` is Error; null when the
+      reason is not known, and `message` then says what happened
     - `documentType` — the Peppol document type, e.g. Invoice or CreditNote
     - `senderId`, `senderName`, `receiverId`, `receiverName` — the Peppol participants
     - `peppolMessageId`, `peppolDocumentId` — the identifiers on the Peppol network
@@ -88,8 +91,10 @@ async def get_peppol_message_detail(client: WflowClient, organization: OrgSlug, 
 
     - `message` — the message itself, with the fields `list_peppol_messages` documents;
       the linked wflow document's id is `message.document.id`
-    - `document` — the invoice data read from the received Peppol document, in the shape
-      `get_document` returns; it is not saved in wflow, so its `id` is empty
+    - `document` is the invoice as the Peppol message carries it, not the wflow document: its
+      number, symbols, dates, amounts and currency, the `supplier` and `customer` (each with
+      `name`, `ic`, `vat`, `localVAT` and `address`), `iban`, `bic`, `paymentMeansCode`,
+      `accounting`, `vaTs` and `lines`.
     - `attachments` — each with its `name` and `contentType`; pass the `name` to
       `download_peppol_message_attachment`
     - `metadata` — `documentIdentifier`, `documentFormat`, `processIdentifier` and `sentAt`
