@@ -38,3 +38,24 @@ def test_partner_is_kept_generated_not_aliased_to_partner_full():
     """Partner and PartnerFull are different schemas in the spec; Partner must stay its own
     generated class rather than being folded into registers.PartnerFull."""
     assert Partner is not PartnerFull
+
+
+def test_a_document_names_the_email_it_was_made_from():
+    document = Document.model_validate(
+        {"emailSender": "billing@example.com", "mailMessageId": "6f1c0f0e-0000-4000-8000-000000000001"}
+    )
+    assert (document.emailSender, document.mailMessageId) == (
+        "billing@example.com",
+        "6f1c0f0e-0000-4000-8000-000000000001",
+    )
+    assert {"emailSender", "mailMessageId"} <= set(Document.model_fields)
+
+
+def test_a_document_summary_names_the_sender_only():
+    assert "emailSender" in DocumentBase.model_fields
+    assert "mailMessageId" not in DocumentBase.model_fields
+
+
+def test_a_document_not_made_from_an_email_validates():
+    document = Document.model_validate({"id": "d-1"})
+    assert (document.emailSender, document.mailMessageId) == (None, None)

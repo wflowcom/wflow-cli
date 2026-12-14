@@ -184,3 +184,9 @@ async def test_a_created_record_returns_its_new_id():
     result = await admin.create_role(client, "acme", {"name": "Approver"})
 
     assert (result.action, result.id) == ("created", "r-new")
+
+
+@pytest.mark.parametrize("operation", [admin.create_role, admin.update_role])
+def test_the_role_writes_say_what_deleting_mail_needs(operation):
+    assert "`CanDeleteMailMessage`" in operation.__doc__
+    assert "`CanAccessInbox`" in operation.__doc__

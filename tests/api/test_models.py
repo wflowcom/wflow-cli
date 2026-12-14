@@ -5,8 +5,10 @@ import pytest
 
 from wflow_api.models import Account, WflowModel, WriteResult
 from wflow_api.models.account import DocumentTypeBase
+from wflow_api.models.admin import Role
 from wflow_api.models.common import FileContent
 from wflow_api.models.documents import DocumentBase, DocumentType
+from wflow_api.models.requests import RoleUpdate
 
 
 def test_unknown_fields_survive():
@@ -86,3 +88,8 @@ def test_a_document_type_reference_names_every_kind():
 
     assert all(kind in description.removeprefix("One of: ").split(", ") for kind in kinds)
     assert description == DocumentType.model_fields["kind"].description
+
+
+@pytest.mark.parametrize("model", [Role, RoleUpdate])
+def test_the_rights_list_names_every_right(model):
+    assert model.model_fields["rights"].description.endswith("CanRejectPeppolMessage, CanDeleteMailMessage")
