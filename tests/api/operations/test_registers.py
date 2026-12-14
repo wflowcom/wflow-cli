@@ -10,12 +10,21 @@ from wflow_api.models.registers import (
     BusinessItemUpdateC,
     KindRegister,
     Location,
+    MeasureUnit,
     PartnerFull,
     Register,
+    RegisterId,
     Serie,
     VATReturnLine,
 )
 from wflow_api.operations import registers
+from wflow_api.operations.registers import (
+    list_register_business_items,
+    list_register_measure_units,
+    list_register_partner_persons,
+    patch_register_measure_units,
+    update_register_measure_units,
+)
 
 
 def test_the_shared_register_fields():
@@ -68,6 +77,48 @@ def test_business_item_carries_its_price_and_unit():
     )
 
     assert (item.unitPrice, item.vatType) == (1500.5, "Basic")
+
+
+def test_a_measure_unit_carries_its_unece_code():
+    assert MeasureUnit.model_validate({"code": "ks", "uneceCode": "C62"}).uneceCode == "C62"
+    assert MeasureUnit.model_validate({"code": "ks"}).uneceCode is None
+
+
+def test_only_measure_units_declare_a_unece_code():
+    assert "uneceCode" in MeasureUnit.model_fields
+    assert "uneceCode" not in Register.model_fields
+
+
+async def test_listing_measure_units_returns_measure_units():
+    body = {"items": [{"id": "u-1", "code": "ks", "description": "kus", "uneceCode": "C62"}], "totalItems": 1}
+    client, _ = mock_wflow({"/api/acme/registers/measureunits": body})
+
+    page = await list_register_measure_units(client, organization="acme")
+
+    assert isinstance(page.items[0], MeasureUnit)
+    assert page.items[0].uneceCode == "C62"
+
+
+def test_a_partner_reference_carries_the_main_address():
+    item = BusinessItemUpdateC.model_validate(
+        {"code": "A1", "partner": {"id": "p-1", "mainAddress": {"city": "Praha", "countryCode": "CZ"}}}
+    )
+    assert item.partner.mainAddress.city == "Praha"
+    assert "mainAddress" in RegisterId.model_fields
+
+
+def test_the_register_docstrings_say_what_can_be_written():
+    assert "`uneceCode`" in list_register_measure_units.__doc__
+    for operation in (update_register_measure_units, patch_register_measure_units):
+        assert "`uneceCode`" in operation.__doc__ and "cannot be set" in operation.__doc__
+    assert "`partner.mainAddress`" in list_register_business_items.__doc__
+
+
+def test_partner_persons_say_the_main_address_is_not_filled():
+    doc = list_register_partner_persons.__doc__
+    assert "`partner.mainAddress`" in doc
+    assert "not filled" in doc
+    assert "`list_register_partners`" in doc
 
 
 def test_an_unexpected_field_still_reaches_the_caller():
@@ -171,6 +222,7 @@ SPECIFIC = [
     ("list_register_accounting_rules", "accountingrules", {"code": "5xx", "kind": "IncomingInvoice"}, "kind"),
     ("list_register_business_items", "businessitems", {"code": "SVC", "unitPrice": 100.0}, "unitPrice"),
     ("list_register_locations", "locations", {"code": "PRG", "address": "Praha 1"}, "address"),
+    ("list_register_measure_units", "measureunits", {"code": "ks", "uneceCode": "C62"}, "uneceCode"),
     (
         "list_register_organization_persons",
         "organizationpersons",
@@ -203,11 +255,18 @@ async def test_a_partner_reference_parses_every_field_wflow_sends_on_a_read():
         "vat": "CZ12345678",
         "name": "Noname Ltd.",
         "address": "Nadrazni 1, 602 00 Brno, CZ",
+        "mainAddress": {
+            "streetAndNumber": "Nadrazni 1",
+            "addressSupplement": "Building B",
+            "postalCode": "602 00",
+            "city": "Brno",
+            "countryCode": "CZ",
+        },
     }
-    body = {"items": [{"id": "pp-1", "firstName": "Eva", "partner": partner}], "totalItems": 1}
-    client, _ = mock_wflow({"/api/acme/registers/partnerpersons": body})
+    body = {"items": [{"id": "bi-1", "code": "SVC-1", "partner": partner}], "totalItems": 1}
+    client, _ = mock_wflow({"/api/acme/registers/businessitems": body})
 
-    result = await registers.list_register_partner_persons(client, "acme")
+    result = await registers.list_register_business_items(client, "acme")
 
     assert result.items[0].partner.model_dump(exclude_none=True) == partner
     assert set(type(result.items[0].partner).model_fields) == set(partner)
@@ -244,7 +303,6 @@ PLAIN = [
     ("list_register_contracts", "contracts"),
     ("list_register_cost_centers", "costcenters"),
     ("list_register_employees", "employees"),
-    ("list_register_measure_units", "measureunits"),
     ("list_register_projects", "projects"),
     ("list_register_vat_control_statement_lines", "vatcontrolstatementlines"),
     ("list_register_vat_reverse_charge_codes", "vatreversechargecodes"),

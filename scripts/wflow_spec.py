@@ -324,7 +324,14 @@ def models_source(spec: dict, names: list[str]) -> str:
 
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--fetch", action="store_true", help="download and vendor the OpenAPI document")
+    parser.add_argument(
+        "--fetch",
+        action="store_true",
+        help=(
+            "download and vendor the OpenAPI document from the developers portal, which can be older than"
+            " the live API at https://api.wflow.com/swagger/v1/swagger.json"
+        ),
+    )
     parser.add_argument("--models", nargs="+", metavar="SCHEMA", help="emit Pydantic classes for these schemas")
     args = parser.parse_args(argv)
 

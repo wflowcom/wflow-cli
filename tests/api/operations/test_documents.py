@@ -658,3 +658,9 @@ def test_the_document_update_says_a_print_settings_object_without_the_template_c
     ) in description
     assert "leaving it out clears it" not in description
     assert "A printSettings object without it clears the template" in field
+
+
+def test_the_document_reads_describe_the_email_fields():
+    assert "`emailSender`" in documents.list_documents.__doc__
+    assert "`emailSender`" in documents.get_document.__doc__
+    assert "`mailMessageId`" in documents.get_document.__doc__

@@ -7,7 +7,9 @@ from tests.helpers import mock_wflow
 from wflow_api.client import DOWNLOAD_TIMEOUT
 from wflow_api.errors import WflowError
 from wflow_api.models.common import FileContent
+from wflow_api.models.peppol import DocumentParty, PeppolMessage, PeppolMessageDetail, UblDocument
 from wflow_api.operations import peppol
+from wflow_api.operations.peppol import get_peppol_message_detail, list_peppol_messages
 
 MESSAGES_BODY = {
     "items": [{"id": "m-1", "status": "Delivered", "direction": "Incoming", "document": {"id": "d-1"}}],
@@ -51,7 +53,7 @@ async def test_list_peppol_messages_forwards_all_five_paging_arguments():
 async def test_a_message_detail_carries_its_document_and_attachment_names():
     body = {
         "message": {"id": "m-1", "direction": "Incoming"},
-        "document": {"id": "d-1", "number": "F1"},
+        "document": {"number": "F1", "supplier": {"name": "Dodavatel s.r.o."}},
         "attachments": [{"name": "peppol-document.xml", "contentType": "application/xml"}],
         "metadata": {"documentFormat": "UBL"},
     }
@@ -198,3 +200,52 @@ async def test_sending_to_an_empty_recipient_sends_nothing():
         await peppol.send_document_via_peppol(client, organization="acme", documentId="d-1", recipientPeppolId="")
 
     assert requests == []
+
+
+def test_a_message_carries_why_sending_failed():
+    message = PeppolMessage.model_validate({"status": "Error", "errorCode": "RejectedVatIdNotRegistered"})
+    assert message.errorCode == "RejectedVatIdNotRegistered"
+    assert "errorCode" in PeppolMessage.model_fields
+
+
+@pytest.mark.parametrize("code", [None, "SomethingWflowAddsLater"])
+def test_a_missing_or_future_error_code_validates(code):
+    assert PeppolMessage.model_validate({"status": "Error", "errorCode": code}).errorCode == code
+
+
+def test_the_status_list_names_unsupported():
+    assert "UQ, Unsupported" in PeppolMessage.model_fields["status"].description
+
+
+def test_the_detail_document_is_the_invoice_the_message_carries():
+    detail = PeppolMessageDetail.model_validate(
+        {
+            "document": {
+                "number": "2026001",
+                "supplier": {
+                    "name": "Dodavatel s.r.o.",
+                    "ic": "12345678",
+                    "vat": "CZ12345678",
+                    "address": {"streetAndNumber": "Dlouhá 1", "city": "Praha"},
+                },
+                "customer": {"name": "Odběratel a.s."},
+                "paymentMeansCode": "CreditTransfer",
+                "somethingNew": 1,
+            }
+        }
+    )
+    assert isinstance(detail.document, UblDocument)
+    assert detail.document.supplier.ic == "12345678"
+    assert detail.document.supplier.address.city == "Praha"
+    assert detail.document.customer.name == "Odběratel a.s."
+    assert detail.document.paymentMeansCode == "CreditTransfer"
+    assert detail.document.model_extra == {"somethingNew": 1}
+    assert set(DocumentParty.model_fields) == {"name", "ic", "vat", "localVAT", "address"}
+
+
+def test_the_peppol_reads_describe_what_is_new():
+    assert "`errorCode`" in list_peppol_messages.__doc__
+    assert "Unsupported" in list_peppol_messages.__doc__
+    detail = get_peppol_message_detail.__doc__
+    assert "`supplier`" in detail and "`customer`" in detail and "`paymentMeansCode`" in detail
+    assert "shape `get_document` returns" not in detail

@@ -208,7 +208,8 @@ async def create_role(client: WflowClient, organization: OrgSlug, role: RoleUpda
 
     Use `list_roles` first to check the name is not already taken; this creates rather
     than upserts, so a duplicate name gives you two roles that look alike. `users` is a
-    list of user ids, from `list_users`.
+    list of user ids, from `list_users`. `CanDeleteMailMessage` lets a user delete e-mails
+    in the wflow inbox, and works only together with `CanAccessInbox`.
 
     Fields: on the result —
 
@@ -246,7 +247,8 @@ async def update_role(client: WflowClient, organization: OrgSlug, id: str, role:
     cleared. `users` and `rights` are whole sets: a holder you omit loses the role, and a
     right you omit is taken off everyone who holds it. `get_role` returns both lists in
     full — read it first and send back everything you mean to keep, `users` as the `id` of
-    each holder it lists. Get the role id from `list_roles`.
+    each holder it lists. Get the role id from `list_roles`. `CanDeleteMailMessage` lets a
+    user delete e-mails in the wflow inbox, and works only together with `CanAccessInbox`.
 
     Fields: on the result —
 

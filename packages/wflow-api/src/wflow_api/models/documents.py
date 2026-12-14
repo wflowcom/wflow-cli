@@ -179,6 +179,10 @@ class DocumentBase(WflowModel):
     series: str | None = Field(default=None, description="Serie code - Deprecated")
     type: DocumentTypeBase | None = None
     tags: list[str] | None = Field(default=None, description="Array of tags added to the document")
+    emailSender: str | None = Field(
+        default=None,
+        description="From address of the e-mail the document was made from; null when it was not made from an e-mail",
+    )
 
 
 class SequenceBase(WflowModel):
@@ -443,6 +447,14 @@ class Document(WflowModel):
     expenseCardId: str | None = Field(default=None, description="Card id")
     peppolMessageId: str | None = Field(
         default=None, description="Peppol message Id (PeppolIncomingEvent or PeppolOutgoingEvent Id)"
+    )
+    emailSender: str | None = Field(
+        default=None,
+        description="From address of the e-mail the document was made from; null when it was not made from an e-mail",
+    )
+    mailMessageId: str | None = Field(
+        default=None,
+        description="Id of the e-mail the document was made from; null when it was not made from an e-mail or that e-mail has since been deleted",
     )
 
 
