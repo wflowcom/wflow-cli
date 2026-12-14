@@ -91,10 +91,10 @@ async def get_peppol_message_detail(client: WflowClient, organization: OrgSlug, 
 
     - `message` — the message itself, with the fields `list_peppol_messages` documents;
       the linked wflow document's id is `message.document.id`
-    - `document` is the invoice as the Peppol message carries it, not the wflow document: its
+    - `document` — the invoice as the Peppol message carries it, not the wflow document: its
       number, symbols, dates, amounts and currency, the `supplier` and `customer` (each with
       `name`, `ic`, `vat`, `localVAT` and `address`), `iban`, `bic`, `paymentMeansCode`,
-      `accounting`, `vaTs` and `lines`.
+      `accounting`, `vaTs` and `lines`
     - `attachments` — each with its `name` and `contentType`; pass the `name` to
       `download_peppol_message_attachment`
     - `metadata` — `documentIdentifier`, `documentFormat`, `processIdentifier` and `sentAt`

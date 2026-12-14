@@ -1,8 +1,8 @@
 """Registers: the lookup data documents refer to.
 
 Every register GET takes the same five paging arguments and returns a paged
-`{items, totalItems, pageSize, page}` envelope. The response shape is not documented
-upstream; each model here is the item schema that the PUT on the same path documents.
+`{items, totalItems, pageSize, page}` envelope. Most models here are the item schema
+that the PUT on the same path documents.
 """
 
 from wflow_api.client import WflowClient
@@ -1279,7 +1279,7 @@ async def update_register_measure_units(
     a field you leave out is reset to its default — `isValid` included, and it defaults to true, so
     a payload omitting it revives a record you had retired.
 
-    `uneceCode`, which `list_register_measure_units` returns, cannot be set here, and a record that carries it is refused: remove it first. A unit that already has a code keeps it when it is updated; a unit created here has none.
+    `uneceCode`, which `list_register_measure_units` returns, cannot be set here, and a record that carries it is refused: remove it first. A unit that already has a `uneceCode` keeps it when it is updated; a unit created here has none.
 
     Fields: on the result —
 
@@ -2009,7 +2009,7 @@ async def patch_register_measure_units(
     it with `isValid: false` — and carry that field in every later payload for it, because
     `isValid` defaults to true and a write that omits it revives the record.
 
-    `uneceCode`, which `list_register_measure_units` returns, cannot be set here, and a record that carries it is refused: remove it first. A unit that already has a code keeps it when it is updated; a unit created here has none.
+    `uneceCode`, which `list_register_measure_units` returns, cannot be set here, and a record that carries it is refused: remove it first. A unit that already has a `uneceCode` keeps it when it is updated; a unit created here has none.
 
     Fields: on the result —
 

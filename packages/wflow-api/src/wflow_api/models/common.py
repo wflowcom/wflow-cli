@@ -16,6 +16,7 @@ from pydantic import AfterValidator, BaseModel, ConfigDict, Field, Strict, WithJ
 
 
 class WflowModel(BaseModel):
+    # a subclass passed where a base is declared is re-validated as the base, so writes refuse its extra fields
     model_config = ConfigDict(extra="allow", revalidate_instances="subclass-instances")
 
 
