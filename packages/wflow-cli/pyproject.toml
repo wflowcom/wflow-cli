@@ -22,6 +22,7 @@ dependencies = ["wflow-api==0.3.0", "typer~=0.27.3"]
 [project.urls]
 Homepage = "https://www.wflow.com"
 Documentation = "https://developers.wflow.com"
+Repository = "https://github.com/wflowcom/wflow-cli"
 
 [project.scripts]
 wflow = "wflow_cli.main:app"

@@ -23,6 +23,7 @@ dependencies = ["httpx>=0.27", "pydantic>=2.12"]
 [project.urls]
 Homepage = "https://www.wflow.com"
 Documentation = "https://developers.wflow.com"
+Repository = "https://github.com/wflowcom/wflow-cli"
 
 [build-system]
 requires = ["uv_build>=0.10,<0.20"]
