@@ -1,6 +1,6 @@
 [project]
 name = "wflow-cli"
-version = "0.3.0"
+version = "0.3.1"
 description = "Command-line client for the wflow.com public API"
 readme = "README.md"
 license = "Apache-2.0"
@@ -17,11 +17,12 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
 ]
 requires-python = ">=3.12"
-dependencies = ["wflow-api==0.3.0", "typer~=0.27.3"]
+dependencies = ["wflow-api==0.3.1", "typer~=0.27.3"]
 
 [project.urls]
 Homepage = "https://www.wflow.com"
 Documentation = "https://developers.wflow.com"
+Repository = "https://github.com/wflowcom/wflow-cli"
 
 [project.scripts]
 wflow = "wflow_cli.main:app"

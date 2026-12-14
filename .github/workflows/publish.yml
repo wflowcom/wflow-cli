@@ -72,6 +72,9 @@ jobs:
           name: dist
           path: dist/
 
+      - name: Attest
+        uses: astral-sh/attest-action@feb3cb0c981e24ce823147a4d0027be06c8276d5 # v0.0.8
+
       - uses: astral-sh/setup-uv@v10.2.0
         with:
           version: "0.10.6"
@@ -88,4 +91,4 @@ jobs:
         if: github.event_name == 'push' && github.ref_type == 'tag'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" dist/*.whl dist/*.tar.gz --repo "$GITHUB_REPOSITORY" --generate-notes
