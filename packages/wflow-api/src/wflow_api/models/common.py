@@ -16,7 +16,7 @@ from pydantic import AfterValidator, BaseModel, ConfigDict, Field, Strict, WithJ
 
 
 class WflowModel(BaseModel):
-    model_config = ConfigDict(extra="allow")
+    model_config = ConfigDict(extra="allow", revalidate_instances="subclass-instances")
 
 
 DOTNET_UNSET_DATE = datetime.min

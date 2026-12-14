@@ -328,3 +328,13 @@ def test_a_partner_write_says_how_to_keep_and_clear_the_buyer_reference(name):
 
 def test_the_partner_buyer_reference_states_its_limit():
     assert "max 100 characters" in PartnerFull.model_fields["buyerReference"].description
+
+
+@pytest.mark.parametrize("name", ["update_register_measure_units", "patch_register_measure_units"])
+async def test_a_measure_unit_read_from_wflow_is_refused_while_it_carries_its_unece_code(name):
+    client, requests = mock_wflow({"/api/acme/registers/measureunits": None})
+
+    with pytest.raises(WflowError, match=r"\[0\]\.uneceCode"):
+        await getattr(registers, name)(client, "acme", [MeasureUnit(code="ks", uneceCode="C62")])
+
+    assert requests == []
