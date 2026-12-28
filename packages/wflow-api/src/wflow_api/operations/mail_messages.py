@@ -27,7 +27,7 @@ async def list_mail_messages(
     `archivedat`, `totalcount`, `plain` (the plain-text body), `processingstate`,
     `processedas`. `id` can be filtered on, but sorting by it fails. `processedas` takes only
     the `=` operator, with one exact, case-sensitive value per condition and never `null`;
-    for emails nothing was made from, filter `processingstate = Unprocessed` or
+    to find email nothing was made from, filter `processingstate = Unprocessed` or
     `totalcount = 0`. Examples:
 
     - the inbox: `archivedat = null`
@@ -37,7 +37,7 @@ async def list_mail_messages(
       `archivedat = null and processingstate = Unprocessed`
 
     `search` matches the sender, the sender's name, the recipient, the subject and the
-    plain-text body, ignoring case and accents. It puts the most relevant emails first, and
+    plain-text body, ignoring case and accents. It puts the most relevant email first, and
     `sort` only orders emails of equal relevance. For strict date order leave `search` out;
     a `query` filter keeps the order `sort` asks for.
 
