@@ -106,11 +106,12 @@ async def stamp_document_file(client: WflowClient, organization: OrgSlug, docume
 
     - `action` — "stamped"
     - `resource` — "documents/files"
+    - `id` — the stamp's id, not the file's; null if wflow sends no body
     """
-    await client.request(
+    stamp_id = await client.request(
         "PUT", f"/api/{organization}/documents/{path_segment(documentId)}/files/{path_segment(fileId)}/stamp"
     )
-    return WriteResult(action="stamped", resource="documents/files")
+    return WriteResult(action="stamped", resource="documents/files", id=stamp_id)
 
 
 @operation

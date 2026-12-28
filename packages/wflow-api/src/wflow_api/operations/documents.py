@@ -681,7 +681,8 @@ async def export_documents(
     and enum values given by name:
 
     - excel — `{"includeItems": bool}`
-    - isdoc — `{"format": "standalone"|"archive"|"zip", "excludeDocumentURL": bool}`
+    - isdoc — `{"format": "standalone"|"archive"|"zip", "excludeDocumentURL": bool, "addDataExtension": bool}`;
+      `addDataExtension` true adds the wflow document data to the ISDOC `Extensions` element
     - moneys3 — `{"sequence": str}`; `sequence` applies only to documents with no series of their own
     - moneyerp — `{"cashSlipKind": "ProdejkaPrijata"|"PokladniDoklad"|"ZavazkovyDoklad"}`; `sequence` is accepted but
       has no effect

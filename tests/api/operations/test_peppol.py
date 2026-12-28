@@ -11,6 +11,8 @@ from wflow_api.models.peppol import DocumentParty, PeppolMessage, PeppolMessageD
 from wflow_api.operations import peppol
 from wflow_api.operations.peppol import get_peppol_message_detail, list_peppol_messages
 
+pytestmark = pytest.mark.unit
+
 MESSAGES_BODY = {
     "items": [{"id": "m-1", "status": "Delivered", "direction": "Incoming", "document": {"id": "d-1"}}],
     "totalItems": 41,
@@ -249,3 +251,17 @@ def test_the_peppol_reads_describe_what_is_new():
     detail = get_peppol_message_detail.__doc__
     assert "`supplier`" in detail and "`customer`" in detail and "`paymentMeansCode`" in detail
     assert "shape `get_document` returns" not in detail
+
+
+@pytest.mark.parametrize("code", ["ResponseNotSupported", "ResponseFailed", "SupplierMismatch"])
+def test_an_error_on_a_received_message_is_described(code):
+    assert code in PeppolMessage.model_fields["errorCode"].description
+    assert code in list_peppol_messages.__doc__
+    message = PeppolMessage.model_validate({"direction": "Incoming", "status": "Delivered", "errorCode": code})
+    assert (message.status, message.errorCode) == ("Delivered", code)
+
+
+def test_the_error_code_is_not_tied_to_the_error_status():
+    doc = " ".join(list_peppol_messages.__doc__.split())
+    assert "why sending failed, on a message whose `status` is Error;" not in doc
+    assert "a received message that keeps its status" in doc
