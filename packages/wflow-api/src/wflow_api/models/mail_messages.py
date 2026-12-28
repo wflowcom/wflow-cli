@@ -5,8 +5,8 @@ from pydantic import ConfigDict, Field
 from wflow_api.models.common import WflowModel, WflowTimestamp
 
 
-class MailMessageListItem(WflowModel):
-    """One received e-mail, as the list shows it."""
+class MailMessageBase(WflowModel):
+    """What the list and the detail of a received e-mail share."""
 
     model_config = ConfigDict(serialize_by_alias=True)
 
@@ -21,6 +21,12 @@ class MailMessageListItem(WflowModel):
     archivedAt: WflowTimestamp | None = Field(
         default=None, description="When the e-mail was archived; null while it is in the inbox"
     )
+    processingState: str | None = Field(default=None, description="One of: Unprocessed, Processed, Pending")
+
+
+class MailMessageListItem(MailMessageBase):
+    """One received e-mail, as the list shows it."""
+
     preview: str | None = Field(
         default=None,
         description="The start of the plain-text body on one line; null when the e-mail has no plain-text body",
@@ -38,7 +44,6 @@ class MailMessageListItem(WflowModel):
             "ExpenditureCashSlip, SupplierOrder, CustomerOrder, Other, Contract, IncomeCashReceipt, StorageFile"
         ),
     )
-    processingState: str | None = Field(default=None, description="One of: Unprocessed, Processed, Pending")
 
 
 class MailMessageAttachment(WflowModel):
@@ -103,22 +108,9 @@ class MailMessageStorageFile(WflowModel):
     )
 
 
-class MailMessageDetail(WflowModel):
+class MailMessageDetail(MailMessageBase):
     """One received e-mail with what it carried and what was made from it, without its body."""
 
-    model_config = ConfigDict(serialize_by_alias=True)
-
-    id: str | None = Field(default=None, description="The e-mail's id")
-    from_: str | None = Field(default=None, alias="from", description="The sender's address")
-    fromName: str | None = Field(
-        default=None, description="The display name from the From header; null when the header has none"
-    )
-    to: str | None = Field(default=None, description="The collecting address the e-mail was accepted for")
-    subject: str | None = Field(default=None, description="The subject, as the sender wrote it")
-    receivedAt: WflowTimestamp | None = Field(default=None, description="When the e-mail was received, in UTC")
-    archivedAt: WflowTimestamp | None = Field(
-        default=None, description="When the e-mail was archived; null while it is in the inbox"
-    )
     attachments: list[MailMessageAttachment] | None = Field(
         default=None, description="The files the e-mail carried, in their original order"
     )
@@ -134,4 +126,3 @@ class MailMessageDetail(WflowModel):
             "Storage files made from the e-mail that are not in the recycle bin, including those the user cannot access"
         ),
     )
-    processingState: str | None = Field(default=None, description="One of: Unprocessed, Processed, Pending")

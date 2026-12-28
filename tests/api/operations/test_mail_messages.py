@@ -143,6 +143,15 @@ async def test_a_download_over_the_limit_is_refused(name, arguments, suffix):
         await getattr(mail_messages, name)(client, "acme", mailId="m-1", **arguments, max_bytes=32)
 
 
+async def test_an_empty_id_is_refused_before_it_reaches_the_list():
+    client, requests = mock_wflow({"/api/acme/mailmessages/": {"items": [ROW]}})
+
+    with pytest.raises(WflowError, match="empty value"):
+        await mail_messages.get_mail_message(client, "acme", mailId="")
+
+    assert requests == []
+
+
 async def test_an_email_without_a_body_is_said_so():
     client, _ = mock_response(204)
 
@@ -182,6 +191,10 @@ def test_the_descriptions_carry_what_a_caller_must_know():
         assert f"`{key}`" in listing, key
     for example in ("`archivedat = null`", "`archivedat != null`", "`processingstate = Unprocessed`"):
         assert example in listing, example
+    assert "archived ones included: `processingstate = Unprocessed`" in listing
+    assert "`archivedat = null and processingstate = Unprocessed`" in listing
+    assert "only the `=` operator" in listing and "`totalcount = 0`" in listing
+    assert "`search` matches the sender" in listing and "`sort` only orders emails of equal relevance" in listing
     assert "at most 100" in listing and "Pending" in listing
     for text in (listing, detail, *docs.values()):
         assert "Needs inbox access" in text

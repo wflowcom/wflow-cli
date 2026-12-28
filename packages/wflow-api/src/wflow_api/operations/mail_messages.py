@@ -25,27 +25,36 @@ async def list_mail_messages(
 
     `query` and `sort` take these keys: `receivedat`, `from`, `fromname`, `subject`, `to`,
     `archivedat`, `totalcount`, `plain` (the plain-text body), `processingstate`,
-    `processedas`. `id` can be filtered on, but sorting by it fails. `processedas` takes one
-    exact, case-sensitive value per condition. Examples:
+    `processedas`. `id` can be filtered on, but sorting by it fails. `processedas` takes only
+    the `=` operator, with one exact, case-sensitive value per condition and never `null`;
+    for emails nothing was made from, filter `processingstate = Unprocessed` or
+    `totalcount = 0`. Examples:
 
     - the inbox: `archivedat = null`
     - the archive: `archivedat != null`
-    - unprocessed e-mails: `processingstate = Unprocessed`
+    - unprocessed emails, archived ones included: `processingstate = Unprocessed`
+    - unprocessed emails still in the inbox:
+      `archivedat = null and processingstate = Unprocessed`
 
-    A page holds at most 100 e-mails.
+    `search` matches the sender, the sender's name, the recipient, the subject and the
+    plain-text body, ignoring case and accents. It puts the most relevant emails first, and
+    `sort` only orders emails of equal relevance. For strict date order leave `search` out;
+    a `query` filter keeps the order `sort` asks for.
+
+    A page holds at most 100 emails.
 
     Fields:
 
     - `id` — pass to `get_mail_message`, `download_mail_message_body`,
       `download_mail_message_attachment` and `download_mail_message_eml`
     - `from`, `fromName` — the sender's address and display name
-    - `to` — the collecting address the e-mail was accepted for
+    - `to` — the collecting address the email was accepted for
     - `subject`, `receivedAt`
     - `archivedAt` — when it was archived, or null while it is in the inbox
     - `preview` — the first 200 characters of the plain-text body, null when there is none
     - `processingState` — Unprocessed, Processed or Pending; Pending means wflow is still
-      processing the e-mail
-    - `processedAs` — what was made from the e-mail: IncomingInvoice, OutgoingInvoice,
+      processing the email
+    - `processedAs` — what was made from the email: IncomingInvoice, OutgoingInvoice,
       ExpenditureCashSlip, SupplierOrder, CustomerOrder, Other, Contract, IncomeCashReceipt
       or StorageFile, each at most once
     - `totalCount` — how many linked documents and storage files are outside the recycle
@@ -73,10 +82,10 @@ async def get_mail_message(client: WflowClient, organization: OrgSlug, mailId: s
       as `list_mail_messages` documents them
     - `attachments` — each with its `fileName`, `contentType`, `size` in bytes and `index`;
       pass the `index` to `download_mail_message_attachment`
-    - `documents` — the documents made from the e-mail, each with its `id`, `type` and the
-      `files` it took from the e-mail. Those the user cannot access are included: `hasAccess`
+    - `documents` — the documents made from the email, each with its `id`, `type` and the
+      `files` it took from the email. Those the user cannot access are included: `hasAccess`
       is then false and `number` and `partnerName` are null
-    - `storageFiles` — the storage files made from the e-mail, each with its `id`, `name`,
+    - `storageFiles` — the storage files made from the email, each with its `id`, `name`,
       `folderId`, `location` and `hasAccess`
     """
     payload = await client.request("GET", f"/api/{organization}/mailmessages/{path_segment(mailId)}")

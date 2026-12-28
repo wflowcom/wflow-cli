@@ -1,6 +1,7 @@
 """Checks every operation relies on: arguments, write bodies, and what wflow sends back."""
 
 from collections.abc import Sequence
+from contextlib import suppress
 from email.message import Message
 from typing import TYPE_CHECKING, Any
 from urllib.parse import quote
@@ -21,7 +22,12 @@ def query_params(**kwargs: object) -> dict[str, object]:
 
 
 def path_segment(value: str) -> str:
-    if value and not value.strip("."):
+    if not value:
+        raise WflowError(
+            "An empty value is not a usable path segment: the call would land on the parent path instead of "
+            "one record and report success against it. Pass the identifier the paired read hands back."
+        )
+    if not value.strip("."):
         raise WflowError(
             f"{value!r} is not a usable path segment: a run of dots is resolved away before the request "
             "leaves, so the call would land on the parent record and report success against it. Pass the "
@@ -117,7 +123,15 @@ def problem_detail(response: httpx.Response) -> str:
 def filename_from_disposition(header: str) -> str | None:
     message = Message()
     message["content-disposition"] = header
-    return message.get_filename() or None
+    params: list[tuple[str, Any]] = message.get_params([], "content-disposition")
+    for name, value in params:
+        if name.lower() == "filename" and isinstance(value, tuple) and value[0]:
+            with suppress(LookupError, ValueError):
+                if extended := value[2].encode("latin-1").decode(value[0]).strip():
+                    return extended
+    with suppress(ValueError):
+        return message.get_filename() or None
+    return None
 
 
 async def current_account(client: "WflowClient", organization: str) -> Account:

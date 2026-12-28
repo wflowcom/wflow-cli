@@ -42,9 +42,9 @@ async def list_peppol_messages(
     case-sensitive. Filter by document with `document.id`, not `documentId`. Archived
     messages are included; filter `archivedAt = null` to leave them out.
 
-    `search` matches sender and receiver names, ignoring case and accents, and orders the
-    results by relevance unless `sort` is given. A page holds 10 messages by default and
-    at most 100.
+    `search` matches sender and receiver names, ignoring case and accents. It puts the most
+    relevant messages first, and `sort` only orders messages of equal relevance. A page holds
+    10 messages by default and at most 100.
 
     Fields:
 

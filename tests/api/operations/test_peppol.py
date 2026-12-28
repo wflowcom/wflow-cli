@@ -265,3 +265,9 @@ def test_the_error_code_is_not_tied_to_the_error_status():
     doc = " ".join(list_peppol_messages.__doc__.split())
     assert "why sending failed, on a message whose `status` is Error;" not in doc
     assert "a received message that keeps its status" in doc
+
+
+def test_the_listing_says_that_search_orders_before_sort():
+    listing = " ".join(list_peppol_messages.__doc__.split())
+
+    assert "`sort` only orders messages of equal relevance" in listing

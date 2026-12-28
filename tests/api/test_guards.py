@@ -18,6 +18,8 @@ from wflow_api.guards import (
 from wflow_api.models import BusinessItemUpdateC, PartnerFull, PartnerPersonUpdateC, Register, StorageFolderUpdate
 from wflow_api.models.documents import Property
 
+pytestmark = pytest.mark.unit
+
 
 def test_query_params_drops_unset_arguments():
     assert query_params(search="acme", sort=None, page=0) == {"search": "acme", "page": 0}
@@ -35,6 +37,11 @@ def test_a_segment_of_nothing_but_dots_is_refused_rather_than_encoded():
             path_segment(hostile)
 
     assert path_segment("..d-1") == "..d-1"
+
+
+def test_an_empty_segment_is_refused_rather_than_addressing_the_list():
+    with pytest.raises(WflowError, match="empty value"):
+        path_segment("")
 
 
 def test_an_empty_register_write_is_refused():
@@ -81,6 +88,7 @@ def test_no_refusal_talks_about_tools_or_mcp():
         lambda: write_json_list([]),
         lambda: write_json(StorageFolderUpdate.model_validate({"nmae": "typo"})),
         lambda: path_segment(".."),
+        lambda: path_segment(""),
     ):
         with pytest.raises(WflowError) as refused:
             call()
@@ -109,6 +117,23 @@ def test_the_filename_is_read_the_way_the_rfcs_say():
     assert filename_from_disposition('attachment; filename="a;b.pdf"') == "a;b.pdf"
     assert filename_from_disposition("attachment; filename*=UTF-8''faktura-%C4%8D.pdf") == "faktura-č.pdf"
     assert filename_from_disposition("") is None
+
+
+def test_the_extended_filename_wins_over_the_ascii_one():
+    plain, extended = 'filename="Faktura _._ 5.eml"', "filename*=UTF-8''Faktura%20%C4%8D.%20%C5%99%205.eml"
+
+    assert filename_from_disposition(f"attachment; {plain}; {extended}") == "Faktura č. ř 5.eml"
+    assert filename_from_disposition(f"attachment; {extended}; {plain}") == "Faktura č. ř 5.eml"
+
+
+@pytest.mark.parametrize("extended", ["abc", "", "UTF-8''", "UTF-8''%C4", "x-unknown''a", "idna''%C4%8D"])
+def test_a_malformed_extended_filename_gives_way_to_the_ascii_one(extended):
+    assert filename_from_disposition(f"attachment; filename=a.pdf; filename*={extended}") == "a.pdf"
+
+
+def test_a_malformed_extended_filename_alone_does_not_raise():
+    assert filename_from_disposition("attachment; filename*=idna''%C4%8D") is None
+    assert filename_from_disposition("attachment; filename*=UTF-8''a%C4.pdf") == "a\ufffd.pdf"
 
 
 async def test_the_current_account_is_typed():
