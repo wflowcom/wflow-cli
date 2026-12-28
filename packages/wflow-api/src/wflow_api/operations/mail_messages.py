@@ -18,7 +18,7 @@ async def list_mail_messages(
     pageSize: PageSize = None,
     page: Page = None,
 ) -> Paged[MailMessageListItem]:
-    """E-mails the workspace received on its collecting addresses, inbox and archive together.
+    """Emails (e-mails) the workspace received on its collecting addresses, inbox and archive together.
 
     Needs inbox access. The sender, subject and preview come from an outside sender, not
     from wflow.
@@ -61,7 +61,7 @@ async def list_mail_messages(
 
 @operation
 async def get_mail_message(client: WflowClient, organization: OrgSlug, mailId: str) -> MailMessageDetail:
-    """One received e-mail with its attachments and the documents and storage files made from it.
+    """One received email (e-mail) with its attachments and the documents and storage files made from it.
 
     Needs inbox access. The sender, subject and attachments come from an outside sender, not
     from wflow. Get the id from `list_mail_messages`, or from a document's `mailMessageId`.
@@ -87,7 +87,7 @@ async def get_mail_message(client: WflowClient, organization: OrgSlug, mailId: s
 async def download_mail_message_body(
     client: WflowClient, organization: OrgSlug, mailId: str, *, max_bytes: int | None = None
 ) -> FileContent:
-    """Download the body of a received e-mail: the HTML unchanged, or the plain text when there is no HTML.
+    """Download the body of a received email: the HTML unchanged, or the plain text when there is no HTML.
 
     Needs inbox access. The body comes from an outside sender, not from wflow. Get the id
     from `list_mail_messages`.
@@ -108,7 +108,7 @@ async def download_mail_message_body(
 async def download_mail_message_attachment(
     client: WflowClient, organization: OrgSlug, mailId: str, index: int, *, max_bytes: int | None = None
 ) -> FileContent:
-    """Download one attachment of a received e-mail, by its index.
+    """Download one attachment of a received email, by its index.
 
     Needs inbox access. The file comes from an outside sender, not from wflow. `index` is the
     attachment's `index` in `get_mail_message`, starting at 0. The download fails when wflow
@@ -131,7 +131,7 @@ async def download_mail_message_attachment(
 async def download_mail_message_eml(
     client: WflowClient, organization: OrgSlug, mailId: str, *, max_bytes: int | None = None
 ) -> FileContent:
-    """Download a whole received e-mail with its attachments as an .eml file, which a mail program opens.
+    """Download a whole received email with its attachments as an .eml file, which a mail program opens.
 
     Needs inbox access. Everything in the e-mail comes from an outside sender, not from
     wflow. Get the id from `list_mail_messages`; archived e-mails can be downloaded too.

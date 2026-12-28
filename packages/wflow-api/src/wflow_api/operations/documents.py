@@ -97,7 +97,8 @@ async def get_document(client: WflowClient, organization: OrgSlug, documentId: s
       lines and in the footer, the payment method, the language and the template
     - `emailSender` — the From address of the e-mail the document was made from; null when it
       was not made from an e-mail
-    - `mailMessageId` — the id of that e-mail; null when there was none or it has since been deleted
+    - `mailMessageId` — the id of that e-mail, pass it to `get_mail_message`; null when there
+      was none or it has since been deleted
 
     Already on the list summary, not new here: `serie` (also a resolved record, not a
     string), `payment`, `series` (a deprecated code, distinct from `serie`), `source`,
