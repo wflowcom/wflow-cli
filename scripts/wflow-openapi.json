@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "Wflow API Documentation",
-    "description": "# Introduction \nWflow API allow developers to request information from the wflow platform including but not limited to documents details, download documents or files, etc. as well as perform actions on the wflow platform on a user’s behalf, such as, creating a new document or update existing documents, upload files.\n\n---\n\n## Authentication\nMost of HTTP request made to wflow API must be authenticated by wflow. Wflow supports for request authentication `OAuth 2.0`.\n\n## Base URL\nThe base URL for all the API endpoints is `https://api.wflow.com`\n\n## Global route parameters\n`{organization}`: Organization workspace name\n\n## Rate limiting\nRequests are limited per API client, by default to 200 requests per minute. Every response carries the remaining count in the `X-Rate-Limit-Remaining` header and the period in `X-Rate-Limit-Period`. A request over the limit is answered with `429 Too Many Requests`.\n\n## API Documentation\n[Complete documentation you can find here](https://developers.wflow.com)\n\n## Enums\nTyped enum properties are serialized as their names. On input the name or the number is accepted; on output it is always the name. Each enum's description maps its names to numbers. `Filter.value` and `Condition.value` are the exception: see their descriptions.\n\n## Error types\nEvery error `type` of this API — a superset of what its operations reach; the per-operation responses are the precise list. `type` is an open set: a client must not fail on a value it does not know. Some types also arrive as the bare slug, without the prefix; those rows list both forms. A `https://api.wflow.com/problems/multiple` response wraps several of these in `problems[]`. Other values: `ProblemDetails` (499, 504 and the \"Data error\" 500), `https://api.wflow.com/problems/InternalServerError` (any other server error, 500), `https://tools.ietf.org/html/rfc9110#section-15.5.1` (400 when the request fails validation), `https://tools.ietf.org/html/rfc9110#section-15.5.5` (404 when nothing more specific applies).\n\n<details>\n<summary>All 78 error types</summary>\n\n| type | status | detail |\n| --- | --- | --- |\n| `https://api.wflow.com/problems/abo-export-to-many-files` | 400 | Too many accounting files. |\n| `https://api.wflow.com/problems/approval-already-exists` or `approval-already-exists` | 400 | Cannot create duplicate approvals template. |\n| `https://api.wflow.com/problems/bank-token-is-expired` | 400 | Bank token is expired. |\n| `https://api.wflow.com/problems/clone-organization-timeout` | 400 | The organization is too big. |\n| `https://api.wflow.com/problems/collection-empty` | 400 | Collection can not be empty. |\n| `https://api.wflow.com/problems/connection-not-found` | 404 | Bank connection not found. |\n| `https://api.wflow.com/problems/delete-document-in-approval` or `delete-document-in-approval` | 400 | Cannot delete document in approval process. |\n| `https://api.wflow.com/problems/delete-used-record` | 400 | Cannot delete a used record. |\n| `https://api.wflow.com/problems/document-already-exported` or `document-already-exported` | 400 | Cannot do this operation on an exported document. |\n| `https://api.wflow.com/problems/document-already-paired-with-expense-transaction` or `document-already-paired-with-expense-transaction` | 400 | Document is already paired with expense transaction. |\n| `https://api.wflow.com/problems/document-already-sent-via-peppol` | 409 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/document-has-approval-path` or `document-has-approval-path` | 400 | This document already has associated approval path. |\n| `https://api.wflow.com/problems/document-is-blocked-by-limit` | 402 | Document is over the organization document limit and cannot be processed. |\n| `https://api.wflow.com/problems/document-is-linked-with-budget` or `document-is-linked-with-budget` | 400 | This document is linked with budget. |\n| `https://api.wflow.com/problems/document-is-locked` or `document-is-locked` | 400 | This document is locked. |\n| `https://api.wflow.com/problems/document-not-exist` or `document-not-exist` | 404 | Document does not exist or user has no access to document. |\n| `https://api.wflow.com/problems/document-overpaid` | 400 | Payment would exceed the remaining amount of the document. |\n| `https://api.wflow.com/problems/duplicate-key` | 400 | Cannot insert duplicate key. |\n| `https://api.wflow.com/problems/duplicate-name` | 400 | Entity with this name already exists. |\n| `https://api.wflow.com/problems/expense-transaction-already-paired` or `expense-transaction-already-paired` | 400 | Expense transaction is already paired. |\n| `https://api.wflow.com/problems/expense-transaction-already-unpaired` or `expense-transaction-already-unpaired` | 400 | Expense transaction is already unpaired. |\n| `https://api.wflow.com/problems/feature-flag` | 403 | The feature is not enabled for the organization. |\n| `https://api.wflow.com/problems/file-already-exists` or `file-already-exists` | 400 | File with this name already exists in the destination folder. |\n| `https://api.wflow.com/problems/file-in-approval` or `file-in-approval` | 400 | File is in approval process. |\n| `https://api.wflow.com/problems/file-is-locked` or `file-is-locked` | 400 | File is locked. |\n| `https://api.wflow.com/problems/file-not-processable` | 400 | The uploaded file could not be processed. |\n| `https://api.wflow.com/problems/file-too-large` | 400 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/folder-already-exists` or `folder-already-exists` | 400 | Folder already exists. |\n| `https://api.wflow.com/problems/forbidden` | 403 | The operation is forbidden. |\n| `https://api.wflow.com/problems/forbidden-file-type` | 400 | Forbidden file type. |\n| `https://api.wflow.com/problems/import-column-mapping` | 400 | The column mapping references a column that is not present in the uploaded file. |\n| `https://api.wflow.com/problems/invalid-bank-account-format` | 400 | Invalid bank account identification format. |\n| `https://api.wflow.com/problems/invalid-format` | 400 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/invalid-mail-message-attachments` | 400 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/invalid-pdf-compose-parameter` | 400 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/invalid-peppol-id` | 400 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/invalid-workflow-action` or `invalid-workflow-action` | 400 | Invalid workflow action. |\n| `https://api.wflow.com/problems/kind-change-not-allowed` or `kind-change-not-allowed` | 400 | Changing the kind of document is not allowed.. |\n| `https://api.wflow.com/problems/mail-message-not-found` | 404 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/mail-message-original-not-available` | 409 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/mail-message-pending` | 409 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/nothing-to-approve` or `nothing-to-approve` | 400 | There is nothing to approve. |\n| `https://api.wflow.com/problems/nothing-to-cancel` or `nothing-to-cancel` | 400 | There is nothing to cancel. |\n| `https://api.wflow.com/problems/nothing-to-reject` or `nothing-to-reject` | 400 | There is nothing to reject. |\n| `https://api.wflow.com/problems/nothing-to-return` or `nothing-to-return` | 400 | There is nothing to return. |\n| `https://api.wflow.com/problems/nothing-to-return-back` or `nothing-to-return-back` | 400 | There is nothing to return back. |\n| `https://api.wflow.com/problems/object-not-found` | 404 | Object not found. |\n| `https://api.wflow.com/problems/paired-transaction-closed` or `paired-transaction-closed` | 400 | Cannot delete document paired with closed transaction. |\n| `https://api.wflow.com/problems/payment-order-is-paid` | 400 | Cannot delete payment order with linked payment. |\n| `https://api.wflow.com/problems/pdf-compose-parameter-required` | 400 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/peppol-attachment-not-found` | 404 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/peppol-connection-not-found` | 400 | The organization has no Peppol connection. |\n| `https://api.wflow.com/problems/peppol-document-validation-failed` | 422 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/peppol-message-already-paired` | 409 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/peppol-message-not-found` | 404 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/peppol-message-not-incoming` | 400 | A response can only be sent for a received (incoming) message. |\n| `https://api.wflow.com/problems/peppol-participant-already-registered` | 409 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/peppol-participant-not-registered` | 400 | The organization's Peppol participant is not registered. |\n| `https://api.wflow.com/problems/peppol-participant-not-verified` | 400 | The participant is not verified by Wflow. |\n| `https://api.wflow.com/problems/peppol-response-not-supported` | 422 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/peppol-send-attachment-not-found` | 400 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/peppol-send-prerequisite-missing` | 400 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/referenced-object` | 400 | Object is referenced by another entry in a database. |\n| `https://api.wflow.com/problems/register-code-required` | 400 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/request-not-exists` or `request-not-exists` | 400 | Request does not exist. |\n| `https://api.wflow.com/problems/task-not-exist` or `task-not-exist` | 400 | Document task does not exist. |\n| `https://api.wflow.com/problems/tmf-bmd-export-failed` | 400 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/tmf-vat-export-failed` | 400 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/unsupported-country` | 400 | Unsupported country. |\n| `https://api.wflow.com/problems/unsupported-file-type` | 400 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/unsupported-format` | 400 | Unsupported format. |\n| `https://api.wflow.com/problems/unsupported-kind` | 400 | Unsupported Kind of document. |\n| `https://api.wflow.com/problems/update-file-in-approval` or `update-file-in-approval` | 400 | Cannot update file in approval process. |\n| `https://api.wflow.com/problems/user-has-connected-bank-account` or `user-has-connected-bank-account` | 400 | User has connected bank account. |\n| `https://api.wflow.com/problems/user-has-no-access-to-document-type` | 403 | User has no access to a document type. |\n| `https://api.wflow.com/problems/vat-inclusive-budgets-immutable` | 400 | VAT inclusion budgets mode cannot be changed once budgets exist. |\n| `https://api.wflow.com/problems/vat-inclusive-budgets-non-vat-payer` | 400 | Non-VAT payers must use VAT inclusive budgets mode. |\n| `https://api.wflow.com/problems/vat-inclusive-budgets-required` | 400 | VAT inclusion budgets mode must be selected before creating the first budget. |\n\n</details>",
+    "description": "# Introduction \nWflow API allow developers to request information from the wflow platform including but not limited to documents details, download documents or files, etc. as well as perform actions on the wflow platform on a user’s behalf, such as, creating a new document or update existing documents, upload files.\n\n---\n\n## Authentication\nMost of HTTP request made to wflow API must be authenticated by wflow. Wflow supports for request authentication `OAuth 2.0`.\n\n## Base URL\nThe base URL for all the API endpoints is `https://api.wflow.com`\n\n## Global route parameters\n`{organization}`: Organization workspace name\n\n## Rate limiting\nRequests are limited per API client, by default to 200 requests per minute. Every response carries the remaining count in the `X-Rate-Limit-Remaining` header and the period in `X-Rate-Limit-Period`. A request over the limit is answered with `429 Too Many Requests`.\n\n## API Documentation\n[Complete documentation you can find here](https://developers.wflow.com)\n\n## Enums\nTyped enum properties are serialized as their names. On input the name or the number is accepted; on output it is always the name. Each enum's description maps its names to numbers. `Filter.value` and `Condition.value` are the exception: see their descriptions.\n\n## Error types\nEvery error `type` of this API — a superset of what its operations reach; the per-operation responses are the precise list. `type` is an open set: a client must not fail on a value it does not know. Some types also arrive as the bare slug, without the prefix; those rows list both forms. A `https://api.wflow.com/problems/multiple` response wraps several of these in `problems[]`. Other values: `ProblemDetails` (499, 504 and the \"Data error\" 500), `https://api.wflow.com/problems/InternalServerError` (any other server error, 500), `https://tools.ietf.org/html/rfc9110#section-15.5.1` (400 when the request fails validation), `https://tools.ietf.org/html/rfc9110#section-15.5.5` (404 when nothing more specific applies).\n\n<details>\n<summary>All 82 error types</summary>\n\n| type | status | detail |\n| --- | --- | --- |\n| `https://api.wflow.com/problems/abo-export-to-many-files` | 400 | Too many accounting files. |\n| `https://api.wflow.com/problems/approval-already-exists` or `approval-already-exists` | 400 | Cannot create duplicate approvals template. |\n| `https://api.wflow.com/problems/bank-token-is-expired` | 400 | Bank token is expired. |\n| `https://api.wflow.com/problems/clone-organization-timeout` | 400 | The organization is too big. |\n| `https://api.wflow.com/problems/collection-empty` | 400 | Collection can not be empty. |\n| `https://api.wflow.com/problems/connection-not-found` | 404 | Bank connection not found. |\n| `https://api.wflow.com/problems/delete-document-in-approval` or `delete-document-in-approval` | 400 | Cannot delete document in approval process. |\n| `https://api.wflow.com/problems/delete-used-record` | 400 | Cannot delete a used record. |\n| `https://api.wflow.com/problems/document-already-exported` or `document-already-exported` | 400 | Cannot do this operation on an exported document. |\n| `https://api.wflow.com/problems/document-already-paired-with-expense-transaction` or `document-already-paired-with-expense-transaction` | 400 | Document is already paired with expense transaction. |\n| `https://api.wflow.com/problems/document-already-sent-via-peppol` | 409 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/document-has-approval-path` or `document-has-approval-path` | 400 | This document already has associated approval path. |\n| `https://api.wflow.com/problems/document-is-blocked-by-limit` | 402 | Document is over the organization document limit and cannot be processed. |\n| `https://api.wflow.com/problems/document-is-linked-with-budget` or `document-is-linked-with-budget` | 400 | This document is linked with budget. |\n| `https://api.wflow.com/problems/document-is-locked` or `document-is-locked` | 400 | This document is locked. |\n| `https://api.wflow.com/problems/document-not-exist` or `document-not-exist` | 404 | Document does not exist or user has no access to document. |\n| `https://api.wflow.com/problems/document-overpaid` | 400 | Payment would exceed the remaining amount of the document. |\n| `https://api.wflow.com/problems/document-paired-with-peppol-message` or `document-paired-with-peppol-message` | 400 | Cannot delete document paired with a Peppol message. |\n| `https://api.wflow.com/problems/document-received-via-peppol` | 409 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/duplicate-key` | 400 | Cannot insert duplicate key. |\n| `https://api.wflow.com/problems/duplicate-name` | 400 | Entity with this name already exists. |\n| `https://api.wflow.com/problems/expense-transaction-already-paired` or `expense-transaction-already-paired` | 400 | Expense transaction is already paired. |\n| `https://api.wflow.com/problems/expense-transaction-already-unpaired` or `expense-transaction-already-unpaired` | 400 | Expense transaction is already unpaired. |\n| `https://api.wflow.com/problems/feature-flag` | 403 | The feature is not enabled for the organization. |\n| `https://api.wflow.com/problems/file-already-exists` or `file-already-exists` | 400 | File with this name already exists in the destination folder. |\n| `https://api.wflow.com/problems/file-in-approval` or `file-in-approval` | 400 | File is in approval process. |\n| `https://api.wflow.com/problems/file-is-locked` or `file-is-locked` | 400 | File is locked. |\n| `https://api.wflow.com/problems/file-not-processable` | 400 | The uploaded file could not be processed. |\n| `https://api.wflow.com/problems/file-too-large` | 400 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/folder-already-exists` or `folder-already-exists` | 400 | Folder already exists. |\n| `https://api.wflow.com/problems/forbidden` | 403 | The operation is forbidden. |\n| `https://api.wflow.com/problems/forbidden-file-type` | 400 | Forbidden file type. |\n| `https://api.wflow.com/problems/import-column-mapping` | 400 | The column mapping references a column that is not present in the uploaded file. |\n| `https://api.wflow.com/problems/invalid-bank-account-format` | 400 | Invalid bank account identification format. |\n| `https://api.wflow.com/problems/invalid-format` | 400 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/invalid-mail-message-attachments` | 400 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/invalid-pdf-compose-parameter` | 400 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/invalid-peppol-id` | 400 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/invalid-workflow-action` or `invalid-workflow-action` | 400 | Invalid workflow action. |\n| `https://api.wflow.com/problems/kind-change-not-allowed` or `kind-change-not-allowed` | 400 | Changing the kind of document is not allowed.. |\n| `https://api.wflow.com/problems/mail-message-not-found` | 404 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/mail-message-original-not-available` | 409 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/mail-message-pending` | 409 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/nothing-to-approve` or `nothing-to-approve` | 400 | There is nothing to approve. |\n| `https://api.wflow.com/problems/nothing-to-cancel` or `nothing-to-cancel` | 400 | There is nothing to cancel. |\n| `https://api.wflow.com/problems/nothing-to-reject` or `nothing-to-reject` | 400 | There is nothing to reject. |\n| `https://api.wflow.com/problems/nothing-to-return` or `nothing-to-return` | 400 | There is nothing to return. |\n| `https://api.wflow.com/problems/nothing-to-return-back` or `nothing-to-return-back` | 400 | There is nothing to return back. |\n| `https://api.wflow.com/problems/object-not-found` | 404 | Object not found. |\n| `https://api.wflow.com/problems/paired-transaction-closed` or `paired-transaction-closed` | 400 | Cannot delete document paired with closed transaction. |\n| `https://api.wflow.com/problems/payment-not-allowed-for-document-kind` | 400 | Payments can be recorded only on incoming and outgoing invoices. |\n| `https://api.wflow.com/problems/payment-order-is-paid` | 400 | Cannot delete payment order with linked payment. |\n| `https://api.wflow.com/problems/pdf-compose-parameter-required` | 400 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/peppol-attachment-not-found` | 404 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/peppol-connection-not-found` | 400 | The organization has no Peppol connection. |\n| `https://api.wflow.com/problems/peppol-document-validation-failed` | 422 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/peppol-message-already-paired` | 409 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/peppol-message-not-found` | 404 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/peppol-message-not-incoming` | 400 | A response can only be sent for a received (incoming) message. |\n| `https://api.wflow.com/problems/peppol-participant-already-registered` | 409 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/peppol-participant-not-registered` | 400 | The organization's Peppol participant is not registered. |\n| `https://api.wflow.com/problems/peppol-participant-not-verified` | 400 | The participant is not verified by Wflow. |\n| `https://api.wflow.com/problems/peppol-response-not-supported` | 422 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/peppol-send-attachment-not-found` | 400 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/peppol-send-prerequisite-missing` | 400 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/referenced-object` | 400 | Object is referenced by another entry in a database. |\n| `https://api.wflow.com/problems/register-code-required` | 400 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/request-not-exists` or `request-not-exists` | 400 | Request does not exist. |\n| `https://api.wflow.com/problems/reserved-organization-domain` | 400 | The organization domain is reserved and cannot be used. |\n| `https://api.wflow.com/problems/task-not-exist` or `task-not-exist` | 400 | Document task does not exist. |\n| `https://api.wflow.com/problems/tmf-bmd-export-failed` | 400 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/tmf-vat-export-failed` | 400 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/unsupported-country` | 400 | Unsupported country. |\n| `https://api.wflow.com/problems/unsupported-file-type` | 400 | *built from arguments at runtime* |\n| `https://api.wflow.com/problems/unsupported-format` | 400 | Unsupported format. |\n| `https://api.wflow.com/problems/unsupported-kind` | 400 | Unsupported Kind of document. |\n| `https://api.wflow.com/problems/update-file-in-approval` or `update-file-in-approval` | 400 | Cannot update file in approval process. |\n| `https://api.wflow.com/problems/user-has-connected-bank-account` or `user-has-connected-bank-account` | 400 | User has connected bank account. |\n| `https://api.wflow.com/problems/user-has-no-access-to-document-type` | 403 | User has no access to a document type. |\n| `https://api.wflow.com/problems/vat-inclusive-budgets-immutable` | 400 | VAT inclusion budgets mode cannot be changed once budgets exist. |\n| `https://api.wflow.com/problems/vat-inclusive-budgets-non-vat-payer` | 400 | Non-VAT payers must use VAT inclusive budgets mode. |\n| `https://api.wflow.com/problems/vat-inclusive-budgets-required` | 400 | VAT inclusion budgets mode must be selected before creating the first budget. |\n\n</details>",
     "contact": {
       "name": "Developer support",
       "url": "https://devforum.wflow.com",
@@ -1307,6 +1307,144 @@
               "text/xml": {
                 "schema": {
                   "$ref": "#/components/schemas/File"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "499": {
+            "description": "The client closed the request before the response was ready; type is \"ProblemDetails\".",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The server timed out while processing the request; type is \"ProblemDetails\".",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2Implicit": [
+              "uccl_common_api"
+            ],
+            "oauth2Client": [
+              "uccl_common_api"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/{organization}/documents/externalid": {
+      "get": {
+        "tags": [
+          "Documents"
+        ],
+        "summary": "Returns the document with the given external ID.",
+        "description": "The document that PUT /documents with this externalId creates or updates. No such document, or one the user cannot access, answers 200 with a null body.",
+        "operationId": "Documents_GET_GetByExternalId",
+        "parameters": [
+          {
+            "name": "externalId",
+            "in": "query",
+            "description": "External ID of the document.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization workspace name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "The external ID is missing or empty.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/problem+xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The document, or null.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Document"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Document"
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/Document"
+                }
+              },
+              "text/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/Document"
                 }
               }
             }
@@ -3548,7 +3686,7 @@
             }
           },
           "404": {
-            "description": "Not Found",
+            "description": "The document does not exist or belongs to another organization (document-not-exist).\n\nPossible `type` values:\n\n- `https://api.wflow.com/problems/document-not-exist` or `document-not-exist` — Document does not exist or user has no access to document.",
             "content": {
               "application/json": {
                 "schema": {
@@ -5662,7 +5800,7 @@
         },
         "responses": {
           "400": {
-            "description": "If the mandatory parameters are not filled in",
+            "description": "If the mandatory parameters are not filled in, or the document is not an incoming or outgoing invoice (payment-not-allowed-for-document-kind) - nothing is written.\n\nPossible `type` values:\n\n- `https://api.wflow.com/problems/payment-not-allowed-for-document-kind` — Payments can be recorded only on incoming and outgoing invoices.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -5672,6 +5810,11 @@
               "application/problem+xml": {
                 "schema": {
                   "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -5847,7 +5990,7 @@
             "description": "The document was queued for sending"
           },
           "409": {
-            "description": "The document has already been sent via Peppol and the sending neither failed nor was rejected",
+            "description": "The document has already been sent via Peppol and the sending neither failed nor was rejected, or it was received via Peppol",
             "content": {
               "application/json": {
                 "schema": {
@@ -6548,7 +6691,7 @@
             }
           },
           "404": {
-            "description": "Not Found",
+            "description": "The document does not exist or belongs to another organization (document-not-exist).\n\nPossible `type` values:\n\n- `https://api.wflow.com/problems/document-not-exist` or `document-not-exist` — Document does not exist or user has no access to document.",
             "content": {
               "application/json": {
                 "schema": {
@@ -6726,7 +6869,7 @@
             }
           },
           "404": {
-            "description": "Not Found",
+            "description": "The document does not exist or belongs to another organization (document-not-exist).\n\nPossible `type` values:\n\n- `https://api.wflow.com/problems/document-not-exist` or `document-not-exist` — Document does not exist or user has no access to document.",
             "content": {
               "application/json": {
                 "schema": {
@@ -7728,6 +7871,670 @@
         ]
       }
     },
+    "/api/{organization}/mailmessages": {
+      "get": {
+        "tags": [
+          "MailMessages"
+        ],
+        "summary": "Returns a page of received e-mails matching the filter.",
+        "description": "Inbox, archive and unprocessed e-mails differ only in the query.",
+        "operationId": "MailMessages_GET_GetCollection",
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "description": "Search value.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Sort (comma-separated list of sort keys with the 'asc' or 'desc' modifier).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "description": "Query (expression or a set of expressions that is used to define a condition for filtering/searching required items).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "Size of the page (The number of records that you would like to get in the response per page).",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number (zero-based) (The specific page that you would like to view from all the pages containing response records).",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization workspace name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/problem+xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The page of e-mails.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MailMessageListItemCollection"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MailMessageListItemCollection"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "499": {
+            "description": "The client closed the request before the response was ready; type is \"ProblemDetails\".",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The server timed out while processing the request; type is \"ProblemDetails\".",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2Implicit": [
+              "uccl_common_api"
+            ],
+            "oauth2Client": [
+              "uccl_common_api"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/{organization}/mailmessages/{mailId}": {
+      "get": {
+        "tags": [
+          "MailMessages"
+        ],
+        "summary": "Returns the e-mail with its attachments, linked documents and storage files.",
+        "description": "The detail holds the metadata, source attachments, linked documents and storage files and the processing state.\r\nThe bodies are not part of it; see M:wflow.PublicAPI.Web.Controllers.MailMessagesController.GetBody(System.Guid).",
+        "operationId": "MailMessages_GET_Get",
+        "parameters": [
+          {
+            "name": "mailId",
+            "in": "path",
+            "description": "E-mail ID.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization workspace name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/problem+xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The e-mail does not exist in the organization (mail-message-not-found).\n\nPossible `type` values:\n\n- `https://api.wflow.com/problems/mail-message-not-found` — detail built from arguments at runtime",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The e-mail detail.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MailMessageDetail"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MailMessageDetail"
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/MailMessageDetail"
+                }
+              },
+              "text/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/MailMessageDetail"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "499": {
+            "description": "The client closed the request before the response was ready; type is \"ProblemDetails\".",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The server timed out while processing the request; type is \"ProblemDetails\".",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2Implicit": [
+              "uccl_common_api"
+            ],
+            "oauth2Client": [
+              "uccl_common_api"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/{organization}/mailmessages/{mailId}/attachments/{index}": {
+      "get": {
+        "tags": [
+          "MailMessages"
+        ],
+        "summary": "Downloads one source attachment of the e-mail.",
+        "description": "An index outside the detail's attachments answers 400 (invalid-mail-message-attachments).",
+        "operationId": "MailMessages_GET_GetAttachment",
+        "parameters": [
+          {
+            "name": "mailId",
+            "in": "path",
+            "description": "E-mail ID.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "index",
+            "in": "path",
+            "description": "The attachment's index in the detail's attachments.",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization workspace name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The e-mail does not exist in the organization (mail-message-not-found).\n\nPossible `type` values:\n\n- `https://api.wflow.com/problems/mail-message-not-found` — detail built from arguments at runtime",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The attachment content."
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "499": {
+            "description": "The client closed the request before the response was ready; type is \"ProblemDetails\".",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The server timed out while processing the request; type is \"ProblemDetails\".",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The stored original of the e-mail is missing (mail-message-original-not-available).\n\nPossible `type` values:\n\n- `https://api.wflow.com/problems/mail-message-original-not-available` — detail built from arguments at runtime",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2Implicit": [
+              "uccl_common_api"
+            ],
+            "oauth2Client": [
+              "uccl_common_api"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/{organization}/mailmessages/{mailId}/body": {
+      "get": {
+        "tags": [
+          "MailMessages"
+        ],
+        "summary": "Downloads the body of the e-mail as a file.",
+        "description": "The HTML body unchanged, or the plain-text one when there is no HTML.\r\nRendering the HTML safely is the client's job; the headers only guard a body opened directly by its link.",
+        "operationId": "MailMessages_GET_GetBody",
+        "parameters": [
+          {
+            "name": "mailId",
+            "in": "path",
+            "description": "E-mail ID.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization workspace name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/problem+xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The e-mail does not exist in the organization (mail-message-not-found).\n\nPossible `type` values:\n\n- `https://api.wflow.com/problems/mail-message-not-found` — detail built from arguments at runtime",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The e-mail body."
+          },
+          "204": {
+            "description": "The e-mail has neither an HTML nor a plain-text body."
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "499": {
+            "description": "The client closed the request before the response was ready; type is \"ProblemDetails\".",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The server timed out while processing the request; type is \"ProblemDetails\".",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2Implicit": [
+              "uccl_common_api"
+            ],
+            "oauth2Client": [
+              "uccl_common_api"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/{organization}/mailmessages/{mailId}/eml": {
+      "get": {
+        "tags": [
+          "MailMessages"
+        ],
+        "summary": "Downloads the e-mail as an .eml file, to save it or open it in a mail client.",
+        "description": "Rebuilt from the stored original: every stored header, the plain-text and HTML bodies and all attachments.\r\nIt is not byte-identical to the message as sent — the original header order, spelling and folding are not\r\nkept. Archived e-mails can be downloaded too. The file is named after the subject.",
+        "operationId": "MailMessages_GET_GetEml",
+        "parameters": [
+          {
+            "name": "mailId",
+            "in": "path",
+            "description": "E-mail ID.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization workspace name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "message/rfc822": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The e-mail does not exist in the organization (mail-message-not-found).\n\nPossible `type` values:\n\n- `https://api.wflow.com/problems/mail-message-not-found` — detail built from arguments at runtime",
+            "content": {
+              "message/rfc822": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "message/rfc822": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The e-mail as message/rfc822."
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "499": {
+            "description": "The client closed the request before the response was ready; type is \"ProblemDetails\".",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The server timed out while processing the request; type is \"ProblemDetails\".",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The stored original of the e-mail is missing (mail-message-original-not-available).\n\nPossible `type` values:\n\n- `https://api.wflow.com/problems/mail-message-original-not-available` — detail built from arguments at runtime",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2Implicit": [
+              "uccl_common_api"
+            ],
+            "oauth2Client": [
+              "uccl_common_api"
+            ]
+          }
+        ]
+      }
+    },
     "/api/{organization}/organization": {
       "get": {
         "tags": [
@@ -8208,7 +9015,7 @@
             }
           },
           "404": {
-            "description": "The message does not exist",
+            "description": "The message does not exist\n\nPossible `type` values:\n\n- `https://api.wflow.com/problems/peppol-message-not-found` — detail built from arguments at runtime",
             "content": {
               "application/json": {
                 "schema": {
@@ -8491,7 +9298,7 @@
             }
           },
           "404": {
-            "description": "The message does not exist",
+            "description": "The message does not exist\n\nPossible `type` values:\n\n- `https://api.wflow.com/problems/peppol-message-not-found` — detail built from arguments at runtime",
             "content": {
               "application/json": {
                 "schema": {
@@ -8765,7 +9572,7 @@
             }
           },
           "404": {
-            "description": "The message does not exist",
+            "description": "The message does not exist\n\nPossible `type` values:\n\n- `https://api.wflow.com/problems/peppol-message-not-found` — detail built from arguments at runtime",
             "content": {
               "application/json": {
                 "schema": {
@@ -8935,7 +9742,7 @@
             }
           },
           "404": {
-            "description": "The message does not exist",
+            "description": "The message does not exist\n\nPossible `type` values:\n\n- `https://api.wflow.com/problems/peppol-message-not-found` — detail built from arguments at runtime",
             "content": {
               "application/json": {
                 "schema": {
@@ -9070,7 +9877,7 @@
             }
           },
           "404": {
-            "description": "The message does not exist",
+            "description": "The message does not exist\n\nPossible `type` values:\n\n- `https://api.wflow.com/problems/peppol-message-not-found` — detail built from arguments at runtime",
             "content": {
               "application/json": {
                 "schema": {
@@ -27685,6 +28492,30 @@
         "additionalProperties": false,
         "description": "A PEPPOL message attachment listed in the message detail, without its content."
       },
+      "AttachmentModel": {
+        "type": "object",
+        "properties": {
+          "fileName": {
+            "type": "string",
+            "nullable": true
+          },
+          "contentType": {
+            "type": "string",
+            "nullable": true
+          },
+          "size": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "index": {
+            "type": "integer",
+            "description": "The index the endpoints creating a document or storage files and downloading an attachment take.",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
       "AuthenticationPolicy": {
         "enum": [
           "MultiFactor",
@@ -29097,6 +29928,40 @@
         "additionalProperties": false,
         "description": "Represents a lightweight reference to a linked document."
       },
+      "DocumentModel": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "type": {
+            "$ref": "#/components/schemas/DocumentTypeModel"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FileModel"
+            },
+            "description": "The files the document took from the e-mail that the document still has, in the order they were taken.",
+            "nullable": true
+          },
+          "hasAccess": {
+            "type": "boolean"
+          },
+          "number": {
+            "type": "string",
+            "description": "Null when the user has no access to the document.",
+            "nullable": true
+          },
+          "partnerName": {
+            "type": "string",
+            "description": "Null when the user has no access to the document.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "DocumentParty": {
         "type": "object",
         "properties": {
@@ -29369,6 +30234,23 @@
         },
         "additionalProperties": false,
         "description": "Document type full"
+      },
+      "DocumentTypeModel": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "kind": {
+            "$ref": "#/components/schemas/KindOfDocument"
+          }
+        },
+        "additionalProperties": false
       },
       "DocumentUpdate": {
         "type": "object",
@@ -30051,6 +30933,20 @@
         },
         "additionalProperties": false
       },
+      "FileModel": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "main": {
+            "type": "boolean",
+            "description": "Whether this is the document's main file."
+          }
+        },
+        "additionalProperties": false
+      },
       "Filter": {
         "type": "object",
         "properties": {
@@ -30121,6 +31017,10 @@
           "ExcludeDocumentURL": {
             "type": "boolean",
             "description": "Gets or sets a value indicating whether exclude document URL from Note"
+          },
+          "AddDataExtension": {
+            "type": "boolean",
+            "description": "Gets or sets a value indicating whether to add the wflow document data to the ISDOC Extensions element"
           }
         }
       },
@@ -30392,6 +31292,188 @@
         },
         "additionalProperties": false,
         "description": "Collection with paging information"
+      },
+      "MailMessageDetail": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "from": {
+            "type": "string",
+            "nullable": true
+          },
+          "fromName": {
+            "type": "string",
+            "description": "The display name from the From header; null when the header has none.",
+            "nullable": true
+          },
+          "to": {
+            "type": "string",
+            "description": "The collecting address the e-mail was accepted for.",
+            "nullable": true
+          },
+          "subject": {
+            "type": "string",
+            "nullable": true
+          },
+          "receivedAt": {
+            "type": "string",
+            "description": "UTC.",
+            "format": "date-time"
+          },
+          "archivedAt": {
+            "type": "string",
+            "description": "Null for the inbox, set for the archive.",
+            "format": "date-time",
+            "nullable": true
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AttachmentModel"
+            },
+            "description": "The source attachments in payload order.",
+            "nullable": true
+          },
+          "documents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DocumentModel"
+            },
+            "description": "Documents made from the e-mail that are not in the recycle bin, including those the user has no access to.",
+            "nullable": true
+          },
+          "storageFiles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StorageFileModel"
+            },
+            "description": "Storage files made from the e-mail that are not in the recycle bin.",
+            "nullable": true
+          },
+          "processingState": {
+            "$ref": "#/components/schemas/MailMessageProcessingState"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The inbox detail of one dbo.MailMessages row of the current organization, without its bodies."
+      },
+      "MailMessageDocumentKind": {
+        "enum": [
+          "IncomingInvoice",
+          "OutgoingInvoice",
+          "ExpenditureCashSlip",
+          "SupplierOrder",
+          "CustomerOrder",
+          "Other",
+          "Contract",
+          "IncomeCashReceipt",
+          "StorageFile"
+        ],
+        "type": "string",
+        "description": "(IncomingInvoice = 0, OutgoingInvoice = 1, ExpenditureCashSlip = 2, SupplierOrder = 3, CustomerOrder = 4, Other = 5, Contract = 6, IncomeCashReceipt = 7, StorageFile = -1)"
+      },
+      "MailMessageListItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "from": {
+            "type": "string",
+            "nullable": true
+          },
+          "fromName": {
+            "type": "string",
+            "description": "The display name from the From header; null when the header has none.",
+            "nullable": true
+          },
+          "to": {
+            "type": "string",
+            "description": "The collecting address the e-mail was accepted for.",
+            "nullable": true
+          },
+          "subject": {
+            "type": "string",
+            "nullable": true
+          },
+          "receivedAt": {
+            "type": "string",
+            "description": "UTC.",
+            "format": "date-time"
+          },
+          "archivedAt": {
+            "type": "string",
+            "description": "Null for the inbox, set for the archive.",
+            "format": "date-time",
+            "nullable": true
+          },
+          "preview": {
+            "type": "string",
+            "description": "The start of the plain-text body on one line; null when the e-mail has no plain-text body.",
+            "nullable": true
+          },
+          "totalCount": {
+            "type": "integer",
+            "description": "Documents and storage files that are not in the recycle bin, including those the user has no access to.",
+            "format": "int32"
+          },
+          "processedAs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MailMessageDocumentKind"
+            },
+            "description": "Distinct MailMessageDocumentKind.",
+            "nullable": true
+          },
+          "processingState": {
+            "$ref": "#/components/schemas/MailMessageProcessingState"
+          }
+        },
+        "additionalProperties": false,
+        "description": "One row of the inbox grid: a dbo.MailMessages row of the current organization."
+      },
+      "MailMessageListItemCollection": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MailMessageListItem"
+            },
+            "description": "List of items",
+            "nullable": true
+          },
+          "totalItems": {
+            "type": "integer",
+            "description": "Total available items count",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "description": "Size of result",
+            "format": "int32"
+          },
+          "page": {
+            "type": "integer",
+            "description": "Total pages based on the current page size and total available items",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Collection with paging information"
+      },
+      "MailMessageProcessingState": {
+        "enum": [
+          "Unprocessed",
+          "Processed",
+          "Pending"
+        ],
+        "type": "string",
+        "description": "The numbers are what the grid SQL returns. (Unprocessed = 0, Processed = 1, Pending = -1)"
       },
       "MeasureUnit": {
         "type": "object",
@@ -30854,6 +31936,11 @@
           },
           "attachPeppolUbl": {
             "type": "boolean",
+            "nullable": true
+          },
+          "attachMailBody": {
+            "type": "boolean",
+            "description": "Every document made automatically from an incoming e-mail also gets the e-mail's body (email.html, or email.txt\r\nwithout an HTML body) as a non-main file. Not applied to documents made by hand in the inbox or to smart e-mails.",
             "nullable": true
           },
           "trialExpiration": {
@@ -31741,10 +32828,13 @@
           "RejectedBusinessRegistrationNotFound",
           "RejectedDocumentTypeNotAccepted",
           "RejectedValidationFailed",
-          "RejectedOther"
+          "RejectedOther",
+          "ResponseNotSupported",
+          "ResponseFailed",
+          "SupplierMismatch"
         ],
         "type": "string",
-        "description": "Why sending a document over Peppol failed. Null when the reason is not known; the message text then describes the failure.\n\n- `ValidationFailed` = 0 – The document did not pass the Peppol validation. The message text lists the rules it broke; correct the document and send it again.\n- `ParticipantNotFound` = 1 – The recipient was not found in the Peppol network. Check the recipient's Peppol ID.\n- `RejectedByReceiver` = 2 – The recipient refused to take over the document at the message level. The message text holds the reason when one was given.\n- `TransmissionFailed` = 3 – The document could not be delivered to the recipient's Peppol access point, even after repeated attempts.\n- `DocumentNotAvailable` = 4 – The document prepared for sending is no longer available. Send the document again.\n- `RejectedBankAccountNotPublished` = 5 – The recipient refused the document because a bank account on it is not published in the Czech or Slovak VAT payer register.\n- `RejectedVatIdNotRegistered` = 6 – The recipient refused the document because the sender's VAT ID is not an active VAT payer in EU VIES.\n- `RejectedBusinessRegistrationNotFound` = 7 – The recipient refused the document because the sender's registration number was not found in the Czech or Slovak business register.\n- `RejectedDocumentTypeNotAccepted` = 8 – The recipient does not accept this type of document.\n- `RejectedValidationFailed` = 9 – The recipient's Peppol access point found the document invalid (XML schema or Peppol rules).\n- `RejectedOther` = 10 – The recipient's Peppol access point refused the document without a specific reason code. The message text holds its reason when it gave one."
+        "description": "Why sending a document, or automatically sending a status to a received message, over Peppol failed. Null when the reason is not known; the message text then describes the failure.\n\n- `ValidationFailed` = 0 – The document did not pass the Peppol validation. The message text lists the rules it broke; correct the document and send it again.\n- `ParticipantNotFound` = 1 – The recipient was not found in the Peppol network. Check the recipient's Peppol ID.\n- `RejectedByReceiver` = 2 – The recipient refused to take over the document at the message level. The message text holds the reason when one was given.\n- `TransmissionFailed` = 3 – The document could not be delivered to the recipient's Peppol access point, even after repeated attempts.\n- `DocumentNotAvailable` = 4 – The document prepared for sending is no longer available. Send the document again.\n- `RejectedBankAccountNotPublished` = 5 – The recipient refused the document because a bank account on it is not published in the Czech or Slovak VAT payer register.\n- `RejectedVatIdNotRegistered` = 6 – The recipient refused the document because the sender's VAT ID is not an active VAT payer in EU VIES.\n- `RejectedBusinessRegistrationNotFound` = 7 – The recipient refused the document because the sender's registration number was not found in the Czech or Slovak business register.\n- `RejectedDocumentTypeNotAccepted` = 8 – The recipient does not accept this type of document.\n- `RejectedValidationFailed` = 9 – The recipient's Peppol access point found the document invalid (XML schema or Peppol rules).\n- `RejectedOther` = 10 – The recipient's Peppol access point refused the document without a specific reason code. The message text holds its reason when it gave one.\n- `ResponseNotSupported` = 11 – The sender does not accept responses to its documents over Peppol, so the status could not be sent.\n- `ResponseFailed` = 12 – The status sent automatically by a document action could not be sent. The message text holds the reason; send the status by hand.\n- `SupplierMismatch` = 13 – The received self-billed invoice or credit note names a different supplier than the organization, so no document was created from it."
       },
       "PeppolMessage": {
         "type": "object",
@@ -32638,6 +33728,33 @@
         "additionalProperties": false,
         "description": "Collection with paging information"
       },
+      "StorageFileModel": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "folderId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "location": {
+            "type": "string",
+            "nullable": true
+          },
+          "hasAccess": {
+            "type": "boolean",
+            "description": "Whether the user has access to the file (dbo.HasUserAccessToStorageFile). The other fields are filled either way."
+          }
+        },
+        "additionalProperties": false
+      },
       "StorageFolder": {
         "type": "object",
         "properties": {
@@ -33475,6 +34592,10 @@
       "description": "Document rights"
     },
     {
+      "name": "Documents",
+      "description": "Documents"
+    },
+    {
       "name": "DocumentTags",
       "description": "Document tags"
     },
@@ -33483,12 +34604,12 @@
       "description": "Document types"
     },
     {
-      "name": "Documents",
-      "description": "Documents"
-    },
-    {
       "name": "Integrations",
       "description": "Integrations"
+    },
+    {
+      "name": "MailMessages",
+      "description": "E-mail inbox: reading e-mails received on the organization's collecting addresses, their bodies and attachments."
     },
     {
       "name": "Organization",
@@ -33677,6 +34798,22 @@
       "status": 400,
       "detail": "Payment would exceed the remaining amount of the document.",
       "detailFromArguments": false,
+      "incomplete": false,
+      "alsoWithoutPrefix": false
+    },
+    {
+      "type": "https://api.wflow.com/problems/document-paired-with-peppol-message",
+      "status": 400,
+      "detail": "Cannot delete document paired with a Peppol message.",
+      "detailFromArguments": false,
+      "incomplete": false,
+      "alsoWithoutPrefix": true
+    },
+    {
+      "type": "https://api.wflow.com/problems/document-received-via-peppol",
+      "status": 409,
+      "detail": null,
+      "detailFromArguments": true,
       "incomplete": false,
       "alsoWithoutPrefix": false
     },
@@ -33929,6 +35066,14 @@
       "alsoWithoutPrefix": true
     },
     {
+      "type": "https://api.wflow.com/problems/payment-not-allowed-for-document-kind",
+      "status": 400,
+      "detail": "Payments can be recorded only on incoming and outgoing invoices.",
+      "detailFromArguments": false,
+      "incomplete": false,
+      "alsoWithoutPrefix": false
+    },
+    {
       "type": "https://api.wflow.com/problems/payment-order-is-paid",
       "status": 400,
       "detail": "Cannot delete payment order with linked payment.",
@@ -34063,6 +35208,14 @@
       "detailFromArguments": false,
       "incomplete": false,
       "alsoWithoutPrefix": true
+    },
+    {
+      "type": "https://api.wflow.com/problems/reserved-organization-domain",
+      "status": 400,
+      "detail": "The organization domain is reserved and cannot be used.",
+      "detailFromArguments": false,
+      "incomplete": false,
+      "alsoWithoutPrefix": false
     },
     {
       "type": "https://api.wflow.com/problems/task-not-exist",

@@ -4,11 +4,13 @@ from datetime import UTC, datetime
 
 import pytest
 
-from tests.helpers import mock_wflow
+from tests.helpers import mock_response, mock_wflow
 from wflow_api.errors import WflowApiError, WflowError
 from wflow_api.models.documents import Document, DocumentBase, DocumentEvent, DocumentPrintSettings
 from wflow_api.models.requests import DocumentUpdate
 from wflow_api.operations import document_files, documents
+
+pytestmark = pytest.mark.unit
 
 DOCUMENTS_BODY = {
     "items": [
@@ -664,3 +666,21 @@ def test_the_document_reads_describe_the_email_fields():
     assert "`emailSender`" in documents.list_documents.__doc__
     assert "`emailSender`" in documents.get_document.__doc__
     assert "`mailMessageId`" in documents.get_document.__doc__
+
+
+async def test_a_document_is_found_by_its_external_id():
+    client, requests = mock_wflow({"/api/acme/documents/externalid": DOCUMENT_BODY})
+
+    result = await documents.get_document_by_external_id(client, "acme", externalId="FV/2026 & 1")
+
+    assert result.lines[0].description == "Consulting"
+    assert requests[0].url.path == "/api/acme/documents/externalid"
+    assert dict(requests[0].url.params) == {"externalId": "FV/2026 & 1"}
+
+
+@pytest.mark.parametrize("content", [b"null", b""], ids=["json null", "no body"])
+async def test_an_unknown_external_id_is_an_error_not_an_empty_document(content):
+    client, _ = mock_response(200, content=content)
+
+    with pytest.raises(WflowError, match=r"No document with externalId 'X-1' exists .* or you cannot access it"):
+        await documents.get_document_by_external_id(client, "acme", externalId="X-1")

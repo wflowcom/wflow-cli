@@ -4,12 +4,15 @@ import sys
 from pathlib import Path
 
 import httpx
+import pytest
 from typer.testing import CliRunner
 
 from tests.helpers import API_BASE, HEADERS, client_for, mock_download, mock_wflow
 from wflow_api import WflowApiError, WflowClient
 from wflow_cli import __version__
 from wflow_cli.commands import build_app
+
+pytestmark = pytest.mark.unit
 
 runner = CliRunner()
 
@@ -364,3 +367,27 @@ def test_an_unreachable_wflow_is_one_line_and_exit_1():
     assert ran.exit_code == 1
     assert len(ran.stderr.strip().splitlines()) == 1
     assert ran.stdout == ""
+
+
+def test_the_sender_of_an_email_is_printed_as_from():
+    client, _ = mock_wflow({"/api/acme/mailmessages": {"items": [{"id": "m-1", "from": "billing@example.com"}]}})
+
+    ran = runner.invoke(app_on(client), ["list-mail-messages", "-o", "acme"])
+
+    assert ran.exit_code == 0, ran.output
+    item = json.loads(ran.stdout)["items"][0]
+    assert item["from"] == "billing@example.com" and "from_" not in item
+
+
+def test_the_first_attachment_is_downloaded_by_index_zero(tmp_path):
+    client, sent = mock_download(b"%PDF")
+    target = tmp_path / "a.pdf"
+
+    ran = runner.invoke(
+        app_on(client),
+        ["download-mail-message-attachment", "-o", "acme", "--mail-id", "m-1", "--index", "0", "--output", str(target)],
+    )
+
+    assert ran.exit_code == 0, ran.output
+    assert target.read_bytes() == b"%PDF"
+    assert sent[0].url.path == "/api/acme/mailmessages/m-1/attachments/0"

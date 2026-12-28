@@ -6,6 +6,7 @@ from typing import Annotated, Any
 from pydantic import Field
 
 from wflow_api.client import WflowClient
+from wflow_api.errors import WflowError
 from wflow_api.guards import ensure_list, path_segment, query_params, write_json, write_json_list
 from wflow_api.models import (
     DocumentUpdate,
@@ -107,6 +108,26 @@ async def get_document(client: WflowClient, organization: OrgSlug, documentId: s
     return Document.model_validate(
         await client.request("GET", f"/api/{organization}/documents/{path_segment(documentId)}") or {}
     )
+
+
+@operation
+async def get_document_by_external_id(client: WflowClient, organization: OrgSlug, externalId: str) -> Document:
+    """One document in full, found by the `externalId` an integration wrote it with.
+
+    Use this when you know the document's identifier in an accounting or ERP system but not
+    its wflow id. It returns the same record as `get_document`. It fails when no document has
+    that `externalId` or the user cannot access it.
+
+    Fields: see `get_document`.
+    """
+    payload = await client.request(
+        "GET", f"/api/{organization}/documents/externalid", params=query_params(externalId=externalId)
+    )
+    if not payload:
+        raise WflowError(
+            f"No document with externalId {externalId!r} exists in '{organization}', or you cannot access it."
+        )
+    return Document.model_validate(payload)
 
 
 @operation
