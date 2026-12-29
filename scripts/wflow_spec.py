@@ -51,6 +51,7 @@ LEAF_BY_TAG = {
     "WebHookRegistrations": "integrations",
     "Integrations": "integrations",
     "Peppol": "documents",
+    "MailMessages": "documents",
 }
 
 TOOL_NAMES = {
@@ -191,6 +192,12 @@ TOOL_NAMES = {
     ("put", "/api/{organization}/peppol/messages/{id}/paid"): "mark_peppol_message_paid",
     ("put", "/api/{organization}/peppol/messages/{id}/reject"): "reject_peppol_message",
     ("post", "/api/{organization}/documents/{documentId}/peppol/send"): "send_document_via_peppol",
+    ("get", "/api/{organization}/documents/externalid"): "get_document_by_external_id",
+    ("get", "/api/{organization}/mailmessages"): "list_mail_messages",
+    ("get", "/api/{organization}/mailmessages/{mailId}"): "get_mail_message",
+    ("get", "/api/{organization}/mailmessages/{mailId}/body"): "download_mail_message_body",
+    ("get", "/api/{organization}/mailmessages/{mailId}/attachments/{index}"): "download_mail_message_attachment",
+    ("get", "/api/{organization}/mailmessages/{mailId}/eml"): "download_mail_message_eml",
 }
 
 

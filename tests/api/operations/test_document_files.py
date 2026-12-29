@@ -7,6 +7,8 @@ from wflow_api.errors import WflowError
 from wflow_api.models.common import FileContent
 from wflow_api.operations import document_files
 
+pytestmark = pytest.mark.unit
+
 FILES_BODY = [
     {"id": "f-1", "name": "invoice.pdf", "main": True, "signed": False, "stamped": True},
     {"id": "f-2", "name": "annex.pdf", "main": False},
@@ -180,3 +182,12 @@ def test_the_stamp_description_says_the_original_is_overwritten():
 
     assert "overwrites the PDF in place" in doc
     assert "the unstamped original is gone" in doc
+
+
+async def test_a_stamp_hands_back_its_own_id():
+    client, _ = mock_wflow({"/api/acme/documents/d-1/files/f-1/stamp": "s-9"})
+
+    result = await document_files.stamp_document_file(client, organization="acme", documentId="d-1", fileId="f-1")
+
+    assert (result.action, result.resource, result.id) == ("stamped", "documents/files", "s-9")
+    assert "the stamp's id, not the file's" in inspect.getdoc(document_files.stamp_document_file)

@@ -1,9 +1,13 @@
 import inspect
 
+import pytest
+
 from tests.helpers import mock_wflow
 from wflow_api.models.account import OrganizationSettings
 from wflow_api.operations import organization
 from wflow_api.operations.organization import get_organization_settings
+
+pytestmark = pytest.mark.unit
 
 ORG_BODY = {
     "id": "o-1",
@@ -110,3 +114,10 @@ def test_settings_say_whether_the_peppol_ubl_is_attached():
     assert OrganizationSettings.model_validate({"attachPeppolUbl": True}).attachPeppolUbl is True
     assert "attachPeppolUbl" in OrganizationSettings.model_fields
     assert "`attachPeppolUbl`" in get_organization_settings.__doc__
+
+
+def test_settings_say_whether_the_mail_body_is_attached():
+    assert OrganizationSettings.model_validate({"attachMailBody": True}).attachMailBody is True
+    assert "attachMailBody" in OrganizationSettings.model_fields
+    doc = " ".join(get_organization_settings.__doc__.split())
+    assert "`attachMailBody`" in doc and "non-main file" in doc

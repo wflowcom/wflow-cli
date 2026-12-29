@@ -9,6 +9,8 @@ from wflow_api.errors import WflowApiError, WflowError
 from wflow_api.models.requests import StructuredFilter
 from wflow_api.operations import documents
 
+pytestmark = pytest.mark.unit
+
 
 def test_a_structured_filter_is_accepted():
     view = StructuredFilter.model_validate(
@@ -221,3 +223,9 @@ async def test_no_files_or_text_instead_of_bytes_sends_nothing(files, problem):
         await documents.create_document_with_files(client, organization="acme", files=files, typeId="t-1")
 
     assert requests == []
+
+
+def test_the_isdoc_settings_name_the_data_extension_in_camel_case():
+    doc = inspect.getdoc(documents.export_documents)
+    assert '"addDataExtension": bool' in doc
+    assert "AddDataExtension" not in doc
