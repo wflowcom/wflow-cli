@@ -1,6 +1,8 @@
 import pytest
 import wflow_spec as gen
 
+pytestmark = pytest.mark.unit
+
 
 def test_register_names_come_out_of_the_rule():
     """72 register tools must not need 72 table entries to stay consistent."""
@@ -53,7 +55,7 @@ def test_every_generated_name_is_unique(wflow_spec):
     ]
 
     assert len(names) == len(set(names)), "two operations claim the same tool name"
-    assert len(names) == 182
+    assert len(names) == 188
 
 
 def test_every_tag_has_a_leaf(wflow_spec):
@@ -138,6 +140,10 @@ def test_the_vendored_document_has_what_the_live_api_gained(wflow_spec):
     assert "CanDeleteMailMessage" in schemas["Right"]["enum"]
     assert "Unsupported" in schemas["PeppolMessageStatus"]["enum"]
     assert {"UblDocument", "DocumentParty", "PartnerBase"} <= set(schemas)
+    assert "attachMailBody" in schemas["OrganizationSettings"]["properties"]
+    assert "AddDataExtension" in schemas["ISDOCExportParameters"]["properties"]
+    assert "SupplierMismatch" in schemas["PeppolErrorCode"]["enum"]
+    assert {"MailMessageListItem", "MailMessageDetail"} <= set(schemas)
 
 
 def test_fetch_help_names_the_live_api(capsys):

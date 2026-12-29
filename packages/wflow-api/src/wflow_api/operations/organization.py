@@ -54,6 +54,9 @@ async def get_organization_settings(client: WflowClient, organization: OrgSlug) 
     - `printColor` — the accent colour of printed documents, as `#RRGGBB`
     - `attachPeppolUbl` — when on, wflow attaches the bare UBL of a received Peppol message to
       the document as `peppol-ubl.xml`
+    - `attachMailBody` — when on, a document made automatically from an incoming e-mail also gets
+      the e-mail's body as a non-main file, `email.html` or `email.txt`; not applied to documents
+      made by hand in the inbox or to smart e-mails
     """
     return OrganizationSettings.model_validate(
         await client.request("GET", f"/api/{organization}/organization/settings") or {}

@@ -10,6 +10,8 @@ from wflow_api.client import WflowClient
 from wflow_api.models.common import FileContent, OrgSlug, Paged, UploadFiles, WflowModel, WriteResult
 from wflow_api.operations import operations
 
+pytestmark = pytest.mark.unit
+
 SCALAR_RETURNS = {
     "list_document_tags": "wflow returns a bare array of tag strings",
     "get_document_tags": "wflow returns a bare array of tag strings",
@@ -63,6 +65,7 @@ MCP_ONLY = (
 )
 UNENCODED_PLACEHOLDERS = {
     "str(value).lower()": "lock_* sends a bool as true/false, which can never carry a slash or a dot",
+    "index": "download_mail_message_attachment sends an int, which can never carry a slash or a dot",
 }
 UPLOADS = {"upload_document_file", "upload_storage_file"}
 MULTI_FILE_UPLOADS = {"create_document_with_files"}
@@ -72,6 +75,9 @@ DOWNLOADS = {
     "download_storage_file",
     "export_documents",
     "download_peppol_message_attachment",
+    "download_mail_message_body",
+    "download_mail_message_attachment",
+    "download_mail_message_eml",
 }
 MCP_TERMS = re.compile(r"\btools?\b|MCP|reconnect|input schema", re.IGNORECASE)
 

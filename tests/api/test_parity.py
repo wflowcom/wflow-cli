@@ -1,11 +1,14 @@
 import ast
 import re
 
+import pytest
 import wflow_spec as gen
 
 from tests.api.operations.test_register_writes import UPDATE_OPERATIONS
 from tests.helpers import body_source
 from wflow_api.operations import operations
+
+pytestmark = pytest.mark.unit
 
 CALLS_THROUGH_A_HELPER = {
     "get_me": "reads through guards.current_account, which also refuses a null account",
@@ -26,17 +29,17 @@ def test_no_operation_wraps_an_endpoint_that_does_not_exist(wflow_spec):
 
 def test_full_coverage(wflow_spec):
     assert library_names() == spec_names(wflow_spec)
-    assert len(library_names()) == 182
+    assert len(library_names()) == 188
 
 
 def test_every_operation_is_counted_once():
     names = [fn.__name__ for _, fn in operations()]
 
-    assert len(names) == len(set(names)) == 182
+    assert len(names) == len(set(names)) == 188
 
 
-def test_the_spec_still_documents_182_operations(wflow_spec):
-    assert len(spec_names(wflow_spec)) == 182
+def test_the_spec_still_documents_188_operations(wflow_spec):
+    assert len(spec_names(wflow_spec)) == 188
 
 
 def writable_register_segments(wflow_spec) -> set[str]:

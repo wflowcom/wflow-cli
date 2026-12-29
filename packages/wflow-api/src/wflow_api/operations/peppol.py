@@ -42,9 +42,9 @@ async def list_peppol_messages(
     case-sensitive. Filter by document with `document.id`, not `documentId`. Archived
     messages are included; filter `archivedAt = null` to leave them out.
 
-    `search` matches sender and receiver names, ignoring case and accents, and orders the
-    results by relevance unless `sort` is given. A page holds 10 messages by default and
-    at most 100.
+    `search` matches sender and receiver names, ignoring case and accents. It puts the most
+    relevant messages first, and `sort` only orders messages of equal relevance. A page holds
+    10 messages by default and at most 100.
 
     Fields:
 
@@ -60,8 +60,12 @@ async def list_peppol_messages(
       record the rejection this workspace sent; on an outgoing message read `status` and
       `message` instead
     - `message` — the text of the last status event
-    - `errorCode` — why sending failed, on a message whose `status` is Error; null when the
-      reason is not known, and `message` then says what happened
+    - `errorCode` — why sending failed: on a message whose `status` is Error, and also on
+      a received message that keeps its status. ResponseNotSupported: the sender does not
+      accept responses over Peppol. ResponseFailed: a status wflow sent automatically did not
+      go through, so send it by hand. SupplierMismatch: a self-billed document names another
+      supplier, so no document was created from it. Null when the reason is not known, and
+      `message` then says what happened
     - `documentType` — the Peppol document type, e.g. Invoice or CreditNote
     - `senderId`, `senderName`, `receiverId`, `receiverName` — the Peppol participants
     - `peppolMessageId`, `peppolDocumentId` — the identifiers on the Peppol network

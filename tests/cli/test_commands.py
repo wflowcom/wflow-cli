@@ -10,6 +10,8 @@ from wflow_api import WflowApiError, WflowError
 from wflow_api.operations import operations
 from wflow_cli.commands import _command, _json_help, build_app, command_name, explain, option_name
 
+pytestmark = pytest.mark.unit
+
 runner = CliRunner()
 
 DOWNLOADS = (
@@ -18,6 +20,9 @@ DOWNLOADS = (
     "download-storage-file",
     "export-documents",
     "download-peppol-message-attachment",
+    "download-mail-message-body",
+    "download-mail-message-attachment",
+    "download-mail-message-eml",
 )
 
 
@@ -36,7 +41,7 @@ def test_every_operation_is_a_command():
     registered = {command.name for command in app.registered_commands}
 
     assert registered == {command_name(fn.__name__) for _, fn in operations()}
-    assert len(registered) == 182
+    assert len(registered) == 188
 
 
 @pytest.mark.parametrize(("module", "fn"), operations(), ids=lambda value: getattr(value, "__name__", value))

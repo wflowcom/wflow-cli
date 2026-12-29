@@ -146,6 +146,10 @@ class OrganizationSettings(WflowModel):
         default=None,
         description="When on, wflow attaches the bare UBL of a received Peppol message, without its envelope, to the document as peppol-ubl.xml",
     )
+    attachMailBody: bool | None = Field(
+        default=None,
+        description="When on, every document made automatically from an incoming e-mail also gets the e-mail's body (email.html, or email.txt without an HTML body) as a non-main file. Not applied to documents made by hand in the inbox or to smart e-mails",
+    )
     trialExpiration: WflowTimestamp | None = Field(default=None, description="Gets or sets the trial expiration date.")
     fiscalYearStart: int | None = None
     printThemeId: str | None = Field(
