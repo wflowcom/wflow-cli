@@ -26,5 +26,5 @@ Documentation = "https://developers.wflow.com"
 Repository = "https://github.com/wflowcom/wflow-cli"
 
 [build-system]
-requires = ["uv_build>=0.10,<0.20"]
+requires = ["uv_build>=0.14,<0.20"]
 build-backend = "uv_build"
