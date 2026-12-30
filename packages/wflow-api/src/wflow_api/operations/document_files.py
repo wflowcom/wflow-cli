@@ -16,8 +16,9 @@ from wflow_api.operation import operation
 async def list_document_files(client: WflowClient, organization: OrgSlug, documentId: str) -> list[DocumentFile]:
     """The files attached to one document — the scan or PDF, plus any annexes.
 
-    Call this before downloading, to find out which file you want: exactly one is the
-    main document and the rest are attachments.
+    Call this before downloading, to find out which file you want: at most one is the
+    main document and the rest are attachments. A document may have no main file; `main`
+    is then false on every file.
 
     Fields:
 
@@ -40,14 +41,16 @@ async def download_document_main_file(
     Use this when you have a document id and want its content without first listing the
     attachments. The file comes back as its own bytes, exactly as wflow stores it.
 
+    It fails when the document has no main file. `list_document_files` then shows the files
+    the document has, and `download_document_file` fetches one of them by its id.
+
     Fields:
 
     - `filename` — as wflow reports it, or null when it sends no name
     - `content_type` — MIME type, e.g. "application/pdf"
     - `content` — the file's bytes
 
-    With `max_bytes` set, a larger file is refused rather than truncated. A document with no
-    primary file is reported as such rather than returned empty.
+    With `max_bytes` set, a larger file is refused rather than truncated.
     """
     return await client.download(
         f"/api/{organization}/documents/{path_segment(documentId)}/files/main/download", max_bytes=max_bytes
@@ -125,10 +128,11 @@ async def upload_document_file(
 ) -> WriteResult:
     """Attach a file to a document: its bytes, and the `filename` wflow should store it under.
 
-    The file joins whatever is already attached and nothing existing is touched. `main`
-    true instead makes it the document's primary file — the one
-    `download_document_main_file` fetches — which displaces the file holding that place
-    now; `list_document_files` says which one that is.
+    The file joins whatever is already attached and nothing existing is touched. With
+    `main` left out it does not become the main file, even when it is the document's first
+    file. Send `main` true to make it the main file — the one `download_document_main_file`
+    fetches — which displaces the file holding that place now, if there is one;
+    `list_document_files` says which one that is.
 
     Fields: on the result —
 
