@@ -96,11 +96,13 @@ async def test_an_export_streams_back_as_the_files_own_bytes():
     body = b"<?xml version='1.0'?><invoices/>"
     client, requests = mock_download(body, content_type="application/xml", filename=None)
 
-    result = await documents.export_documents(client, organization="acme", format="isdoc", filter={"search": "2026"})
+    result = await documents.export_documents(
+        client, organization="acme", format="isdoc", filter={"sort": "number asc"}
+    )
 
     assert requests[0].method == "POST"
     assert requests[0].url.path == "/api/acme/documents/export/isdoc"
-    assert json.loads(requests[0].content) == {"search": "2026", "filters": [], "propertyFilters": []}
+    assert json.loads(requests[0].content) == {"sort": "number asc", "search": "", "filters": [], "propertyFilters": []}
     assert (result.content, result.content_type, result.filename) == (body, "application/xml", None)
 
 
@@ -127,6 +129,46 @@ async def test_an_export_filter_keeps_the_restrictions_it_names():
     await documents.export_documents(client, organization="acme", format="excel", filter=view)
 
     assert json.loads(requests[0].content) == {**view, "search": "", "propertyFilters": []}
+
+
+@pytest.mark.parametrize("marking", [{}, {"markAsExported": True}])
+@pytest.mark.parametrize(
+    "view",
+    [
+        {"search": "2026"},
+        {"search": "   "},
+        {"search": "2026", "filters": [{"column": "number", "filters": [{"operator": "CO", "value": "2026"}]}]},
+    ],
+)
+async def test_an_export_with_a_search_is_refused_before_any_request(view, marking):
+    client, requests = mock_download(b"x")
+
+    with pytest.raises(WflowError) as refused:
+        await documents.export_documents(
+            client, organization="acme", format="excel", filter={"sort": "number asc", **view}, **marking
+        )
+
+    for name in ("`search`", "`filters`", "`propertyFilters`"):
+        assert name in str(refused.value)
+    assert requests == []
+
+
+@pytest.mark.parametrize("search", [{}, {"search": None}, {"search": ""}])
+async def test_an_export_without_a_search_value_sends_it_empty(search):
+    client, requests = mock_download(b"x")
+
+    await documents.export_documents(
+        client, organization="acme", format="excel", filter={"sort": "number asc", **search}
+    )
+
+    assert json.loads(requests[0].content) == {"sort": "number asc", "search": "", "filters": [], "propertyFilters": []}
+
+
+def test_the_export_description_says_a_search_is_refused():
+    doc = " ".join(inspect.getdoc(documents.export_documents).split())
+
+    assert "A non-empty `search` is refused" in doc
+    assert "`search` as free text" not in doc
 
 
 async def test_a_misspelt_export_filter_field_is_refused():
