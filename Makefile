@@ -7,7 +7,7 @@ help:
 	@echo "make lint_format  - format and auto-fix"
 	@echo "make release VERSION=x.y.z - set both package versions and the pin, then relock"
 	@echo "make ai_box_build - build the disposable Claude dev box image"
-	@echo "make ai_box       - start the box; AIBOX_BRANCH / AIBOX_MCP_BRANCH pick the branches"
+	@echo "make ai_box       - start the box; AIBOX_BRANCH / AIBOX_MCP_BRANCH pick the branches, COMMAND is Claude's first prompt"
 
 install:
 	uv sync --all-packages
@@ -57,7 +57,7 @@ ai_box: ai_box_build
 		-e AIBOX_MCP_BRANCH="$(AIBOX_MCP_BRANCH)" \
 		-v "$$stage:/host-claude:ro" \
 		-v "$(CURDIR)/docs:/home/dev/docs:rw" \
-		$(AIBOX_IMAGE)
+		$(AIBOX_IMAGE) $${COMMAND:+/home/dev/aibox-start.sh "$$COMMAND"}
 
 release:
 	@test -n "$(VERSION)" || { echo "VERSION is required, e.g. make release VERSION=0.1.1"; exit 1; }
