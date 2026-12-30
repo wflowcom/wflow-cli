@@ -687,9 +687,11 @@ async def export_documents(
     "isdoc", "kros", "moneyerp", "moneys3", "mrp", "premier", "tmfdphcz", "xml" or
     "zugferd"; another value is rejected outright.
     `filter` chooses which documents go in — `filters` per column, `propertyFilters` per
-    custom property, `search` as free text — and **`sort` is required**: pass something
-    like "number asc", because wflow fails the export without it, an empty `filter`
-    object included. The other three are optional and default to no restriction.
+    custom property; left out, neither restricts anything. **A non-empty `search` is
+    refused** and nothing is exported, because wflow ignores it in an export and would
+    return documents that do not match it. **`sort` is required**: pass something like
+    "number asc", because wflow fails the export without it, an empty `filter` object
+    included.
 
     `markAsExported` true changes the exported documents, not just the file: each one's
     pending export task is marked done, its status becomes sent-to-ERP and **the document
@@ -726,6 +728,12 @@ async def export_documents(
     - `content_type` — the MIME type wflow gave the export
     - `content` — the export's bytes
     """
+    if filter.search:
+        raise WflowError(
+            "`search` does not narrow an export: wflow ignores it and would export every document the other "
+            "filters allow. Nothing was sent. Leave `search` out and choose the documents with `filters` and "
+            "`propertyFilters`."
+        )
     return await client.download(
         f"/api/{organization}/documents/export/{path_segment(format)}",
         "POST",

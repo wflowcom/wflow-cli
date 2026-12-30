@@ -184,6 +184,23 @@ def test_the_stamp_description_says_the_original_is_overwritten():
     assert "the unstamped original is gone" in doc
 
 
+def test_the_descriptions_say_a_document_can_have_no_main_file():
+    listing, download, upload = (
+        " ".join(inspect.getdoc(operation).split())
+        for operation in (
+            document_files.list_document_files,
+            document_files.download_document_main_file,
+            document_files.upload_document_file,
+        )
+    )
+
+    assert "A document may have no main file; `main` is then false on every file" in listing
+    assert "exactly one" not in listing
+    assert "It fails when the document has no main file" in download
+    assert "`list_document_files`" in download and "`download_document_file`" in download
+    assert "With `main` left out it does not become the main file, even when it is the document's first file" in upload
+
+
 async def test_a_stamp_hands_back_its_own_id():
     client, _ = mock_wflow({"/api/acme/documents/d-1/files/f-1/stamp": "s-9"})
 

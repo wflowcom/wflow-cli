@@ -391,3 +391,19 @@ def test_the_first_attachment_is_downloaded_by_index_zero(tmp_path):
     assert ran.exit_code == 0, ran.output
     assert target.read_bytes() == b"%PDF"
     assert sent[0].url.path == "/api/acme/mailmessages/m-1/attachments/0"
+
+
+def test_an_export_with_a_search_exits_1_and_leaves_no_file(tmp_path):
+    client, sent = mock_download(b"x")
+    target = tmp_path / "export.xml"
+    view = '{"search": "2026", "sort": "number asc"}'
+
+    ran = runner.invoke(
+        app_on(client),
+        ["export-documents", "-o", "acme", "--format", "xml", "--filter", view, "--output", str(target)],
+    )
+
+    assert ran.exit_code == 1
+    assert "`search`" in ran.stderr and "`filters`" in ran.stderr
+    assert sent == []
+    assert not target.exists()
